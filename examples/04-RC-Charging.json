@@ -1,0 +1,70 @@
+{
+  "name": "آزمایش شارژ خازن RC",
+  "parts": [
+    {
+      "id": "BAT1",
+      "label": "BAT1",
+      "type": "battery",
+      "x": 130,
+      "y": 250,
+      "px": -5.818181818181818,
+      "pz": -0.4,
+      "value": 5
+    },
+    {
+      "id": "R1",
+      "label": "R1",
+      "type": "resistor",
+      "x": 400,
+      "y": 140,
+      "px": -0.9090909090909091,
+      "pz": -2.6,
+      "value": 1000
+    },
+    {
+      "id": "C1",
+      "label": "C1",
+      "type": "capacitor",
+      "x": 680,
+      "y": 250,
+      "px": 4.181818181818182,
+      "pz": -0.4,
+      "value": 100
+    }
+  ],
+  "wires": [
+    {
+      "a": "BAT1",
+      "pa": 0,
+      "b": "R1",
+      "pb": 0
+    },
+    {
+      "a": "R1",
+      "pa": 1,
+      "b": "C1",
+      "pb": 0
+    },
+    {
+      "a": "C1",
+      "pa": 1,
+      "b": "BAT1",
+      "pb": 1
+    }
+  ],
+  "frequency": 100000,
+  "target": {
+    "material": "plastic",
+    "diameter": 3,
+    "distance": 15,
+    "offset": 0,
+    "tilt": 0
+  },
+  "analysis": "transient",
+  "transient": {
+    "duration_ms": 0.6,
+    "step_us": 2,
+    "ramp_us": 0
+  },
+  "version": 3
+}

@@ -1,0 +1,13 @@
+{
+  "voltage_V": 1.0,
+  "frequency_Hz": 12000.0,
+  "coil_L_uH": 250.0,
+  "coil_R_ohm": 2.2,
+  "coil_radius_cm": 7.5,
+  "material": "copper",
+  "diameter_cm": 3.0,
+  "distance_cm": 2.0,
+  "thickness_mm": 0.5,
+  "tilt_deg": 0.0,
+  "phase_threshold_deg": 0.1
+}

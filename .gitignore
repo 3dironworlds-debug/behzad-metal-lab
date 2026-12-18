@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.em_runtime/
+.cad_runtime/
+.pytest_cache/
+.env
+*.log
+*.tmp

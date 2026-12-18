@@ -1,0 +1,27 @@
+Behzad Metal Lab v1.3 — Test Results
+
+- v1.2 cumulative UI refinement retained.
+- Selected legacy regression tests + v1.3 focused tests: 129 passed (116-test regression group plus 13 additional v1.0 package/reference-detector tests; the long thickness comparison test was excluded).
+- v1.3 focused unit tests: 12 passed.
+  - PCB trace resistance, voltage drop and IPC-2221 ampacity estimate.
+  - Overlapping autorouter branch length union.
+  - Over-current blocking and unassigned-current warnings.
+  - Invalid copper weight and no-route blocking.
+  - Component steady-state power/junction-temperature calculator.
+  - Native KiCad CLI clean/violation/missing-executable paths using a test CLI shim.
+- v1.3 Playwright UI smoke: PASS.
+  - Thermal calculator form and output.
+  - Per-net PCB current inputs, route analysis table and CSV action binding.
+  - Native DRC unavailable-state handling when KiCad CLI is absent.
+  - v1.2 schematic readability regression checks retained.
+  - Thermal calculator form and output.
+  - Per-net PCB current inputs and trace analysis report.
+  - Native DRC unavailable-state message.
+- v1.3 localhost API smoke: PASS.
+  - Thermal calculation endpoint.
+  - PCB design + trace engineering analysis endpoint.
+  - Native KiCad DRC endpoint and explicit manufacturing-ready=false gate.
+- Python compilation: PASS.
+- JavaScript syntax: PASS.
+- KiCad CLI in build environment: unavailable; native DRC was not executed against a real KiCad installation.
+- Full historical regression suite: not rerun to completion; v1.2 recorded a timeout in a long-running reference-detector test. Focused v1.3 tests and UI/API smoke tests passed.

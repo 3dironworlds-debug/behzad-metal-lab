@@ -1,0 +1,5 @@
+Full unittest suite: 169 passed (58.678 s).
+New v1.6 focused suite: 17 passed.
+Python compileall and JS syntax: PASS.
+Browser test + actual HTTP bridge: PASS (scan playback, computed LED/buzzer, CSV, FEM, eddy, comparison, calibration).
+Windows and physical speakers not verified; direct browser loopback blocked in sandbox. FEM magnetic static only; no experimental validation.

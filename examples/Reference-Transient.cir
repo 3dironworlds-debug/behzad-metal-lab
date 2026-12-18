@@ -1,0 +1,59 @@
+Behzad Metal Lab transient - generic educational models
+* Pin/node mapping follows original project. Independent SPICE models may differ.
+* part 1 BAT1
+V1 1 0 PWL(0 0 3e-05 9)
+* part 2 SW1
+R2 1 2 0.05
+* part 3 R2
+R3 2 3 470
+* part 4 ZD1
+D4 0 3 DM4
+.model DM4 D(Is=2.93058e-10 N=1.8 Bv=3.9 Ibv=1u Rs=8)
+* part 5 L1
+Rs5 3 x5 5
+L5 x5 4 1000u
+* part 6 C1
+C6 3 4 3.3n
+* part 7 T1
+Q7 4 5 6 QM7
+.model QM7 NPN(Is=1e-14 Bf=200 Br=4)
+* part 8 L2
+Rs8 5 x8 1.8
+L8 x8 7 128.4u
+* part 9 R4
+R9 3 5 2700
+* part 10 R5
+R10 3 8 10000
+* part 11 T2
+Q11 8 5 7 QM11
+.model QM11 NPN(Is=1e-14 Bf=200 Br=4)
+* part 12 D1
+D12 7 0 DM12
+.model DM12 D(Is=2.93058e-10 N=1.8)
+* part 13 C2
+C13 8 0 47n
+* part 14 R1
+R14 2 9 330
+* part 15 T3
+Q15 9 8 10 QM15
+.model QM15 NPN(Is=1e-14 Bf=200 Br=4)
+* part 16 LD1
+D16 10 0 DM16
+.model DM16 D(Is=3.10133e-17 N=2.2)
+* part 17 R3
+R17 6 11 470
+* part 18 RV1
+Ra18 11 12 900
+Rb18 12 12 1600
+* part 19 RV2
+Ra19 12 0 50
+Rb19 0 0 50
+* part 20 BUZ1
+R20 2 9 1000
+K1 L5 L8 0.82
+Rtarget xt 0 0.0019157
+Ltarget xt 0 6.51275e-08
+Ktarget L5 Ltarget 0.633044
+Kt1 L8 Ltarget 0.519096
+.tran 2.5e-07 0.0012 0 2.5e-07 UIC
+.end

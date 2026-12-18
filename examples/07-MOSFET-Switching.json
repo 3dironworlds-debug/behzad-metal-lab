@@ -1,0 +1,95 @@
+{
+  "name": "آزمایش کلیدزنی ماسفت NMOS",
+  "parts": [
+    {
+      "id": "BAT1",
+      "label": "BAT1",
+      "type": "battery",
+      "x": 90,
+      "y": 265,
+      "px": -6.545454545454546,
+      "pz": -0.1,
+      "value": 9
+    },
+    {
+      "id": "VP1",
+      "label": "VP1",
+      "type": "pulse",
+      "x": 90,
+      "y": 85,
+      "px": -6.545454545454546,
+      "pz": -3.7,
+      "value": 5,
+      "period_us": 100,
+      "duty": 35
+    },
+    {
+      "id": "RLOAD",
+      "label": "RLOAD",
+      "type": "resistor",
+      "x": 400,
+      "y": 180,
+      "px": -0.9090909090909091,
+      "pz": -1.8,
+      "value": 150
+    },
+    {
+      "id": "Q1",
+      "label": "Q1",
+      "type": "mosfet",
+      "x": 680,
+      "y": 265,
+      "px": 4.181818181818182,
+      "pz": -0.1,
+      "value": 30,
+      "vth": 2.5
+    }
+  ],
+  "wires": [
+    {
+      "a": "BAT1",
+      "pa": 0,
+      "b": "RLOAD",
+      "pb": 0
+    },
+    {
+      "a": "RLOAD",
+      "pa": 1,
+      "b": "Q1",
+      "pb": 1
+    },
+    {
+      "a": "Q1",
+      "pa": 2,
+      "b": "BAT1",
+      "pb": 1
+    },
+    {
+      "a": "VP1",
+      "pa": 0,
+      "b": "Q1",
+      "pb": 0
+    },
+    {
+      "a": "VP1",
+      "pa": 1,
+      "b": "BAT1",
+      "pb": 1
+    }
+  ],
+  "frequency": 10000,
+  "target": {
+    "material": "plastic",
+    "diameter": 3,
+    "distance": 15,
+    "offset": 0,
+    "tilt": 0
+  },
+  "analysis": "transient",
+  "transient": {
+    "duration_ms": 0.5,
+    "step_us": 0.5,
+    "ramp_us": 0
+  },
+  "version": 4
+}

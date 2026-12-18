@@ -1,0 +1,462 @@
+{
+  "passed": false,
+  "blocking_count": 65,
+  "warning_count": 0,
+  "issues": [
+    {
+      "level": "block",
+      "code": "unverified_footprints",
+      "message": "برای ساخت، فوت‌پرینت/پین‌مپ این قطعات هنوز با دیتاشیت شماره‌قطعه دقیق تأیید نشده است: BAT1, SW1, R2, ZD1, L1, C1, L2, R4, R5, D1, C2, R1, LD1, R3, RV1, RV2, BUZ1",
+      "parts": [
+        "BAT1",
+        "SW1",
+        "R2",
+        "ZD1",
+        "L1",
+        "C1",
+        "L2",
+        "R4",
+        "R5",
+        "D1",
+        "C2",
+        "R1",
+        "LD1",
+        "R3",
+        "RV1",
+        "RV2",
+        "BUZ1"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N3 به پد R2.2 از شبکه N2 نزدیک است (0.16 mm).",
+      "parts": [
+        "R2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N3 به پد R2.2 از شبکه N2 نزدیک است (0.16 mm).",
+      "parts": [
+        "R2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N3 به پد R2.2 از شبکه N2 نزدیک است (0.16 mm).",
+      "parts": [
+        "R2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N3 به پد C2.2 از شبکه N1 نزدیک است (0.10 mm).",
+      "parts": [
+        "C2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N3 به پد C2.2 از شبکه N1 نزدیک است (0.10 mm).",
+      "parts": [
+        "C2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N8 به پد RV2.2 از شبکه N1 نزدیک است (-0.06 mm).",
+      "parts": [
+        "RV2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N8 به پد RV2.2 از شبکه N1 نزدیک است (-0.06 mm).",
+      "parts": [
+        "RV2"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_pad_clearance",
+      "message": "مسیر شبکه N6 به پد R4.2 از شبکه N5 نزدیک است (0.16 mm).",
+      "parts": [
+        "R4"
+      ]
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N2 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N3 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N3 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N7 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N7 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N3 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N5 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N8 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N1 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N3 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N5 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N5 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N5 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N7 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N2 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N3 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N3 و N5 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N3 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N3 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N3 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N3 و N10 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N8 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N8 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N4 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N5 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N4 و N8 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N4 و N7 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N4 و N8 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N4 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N7 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N7 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N7 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N8 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N8 و N6 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N6 و N9 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    },
+    {
+      "level": "block",
+      "code": "track_track_clearance",
+      "message": "مسیرهای دو شبکه متفاوت N9 و N10 در لایه 0 فقط -0.50 mm فاصله دارند.",
+      "parts": []
+    }
+  ],
+  "rules": {
+    "min_track_width_mm": 0.25,
+    "min_clearance_mm": 0.25,
+    "min_annular_ring_mm": 0.15,
+    "min_hole_clearance_mm": 0.25,
+    "min_edge_clearance_mm": 0.5
+  },
+  "unverified_parts": [
+    "BAT1",
+    "SW1",
+    "R2",
+    "ZD1",
+    "L1",
+    "C1",
+    "L2",
+    "R4",
+    "R5",
+    "D1",
+    "C2",
+    "R1",
+    "LD1",
+    "R3",
+    "RV1",
+    "RV2",
+    "BUZ1"
+  ],
+  "fabrication_release_eligible": false,
+  "native_kicad_drc_required": true,
+  "fabrication_ready": false,
+  "status_fa": "پیش‌بررسی دارای خطای مسدودکننده",
+  "note_fa": "این موتور پیش‌بررسی مکمل است، نه جایگزین DRC خود KiCad. پس از بازکردن برد، قواعد .kicad_dru را بررسی/وارد و DRC بومی KiCad را اجرا کنید. ظرفیت جریان، افزایش دما، امپدانس، پلن زمین، EMI، ایمنی و الزامات سازنده برد هنوز نیازمند بررسی مهندسی جداگانه‌اند."
+}

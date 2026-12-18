@@ -1,0 +1,7 @@
+Full Python unittest suite: 152 passed (63.439 s).
+Python compileall and JavaScript syntax: PASS.
+audio diagnostic state PASS
+air circuit feedback PASS
+v1.5 browser + bridged actual HTTP API PASS: air audio test, soil LED/buzzer, profiles, data export, mechanical audit, fit/apply, enclosure OBJ, illustrated guide
+
+Browser used a test-only fetch bridge to actual Python HTTP API; loopback browser navigation blocked by sandbox. Audio context and commanded playback verified, physical speakers not verified. Windows and native KiCad not tested.

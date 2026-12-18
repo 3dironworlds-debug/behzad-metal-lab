@@ -1,0 +1,1 @@
+1.1.0 — retained cumulative base; UI-refined release is 1.2.0.

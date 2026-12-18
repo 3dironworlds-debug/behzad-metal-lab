@@ -1,0 +1,238 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بهزاد | آزمایشگاه فلزیاب</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span class="logo">◎</span><div><strong>بهزاد الکترونیک <small>METAL LAB / 1.9</small></strong><span>آزمایشگاه طراحی و آزمون فلزیاب</span></div></div><div class="actions"><button id="demo">مدار نمونه LC</button><button id="bjtDemo">مدار نمونه BC547B</button><button id="refDemo" class="primary">فلزیاب سه‌ترانزیستوری</button><button id="mosfetDemo">آزمایش کلیدزنی MOSFET</button><button id="rcDemo">آزمایش RC</button><button id="pulseDemo">آزمایش پالس RL</button><button id="new">پروژه جدید</button><button id="load">باز کردن</button><button id="save">ذخیره</button><button id="advancedOpen" class="primary">آزمایشگاه فیزیک کویل، PI/VLF و PCB</button><button id="expert">حالت حرفه‌ای</button><input type="file" id="file" hidden accept=".json"></div></header>
+<div class="notice">نسخه ۱٫۹ · تفکیک و اسکن سه‌بعدی VLF / PI · مدل‌های آموزشی، نیازمند کالیبراسیون واقعی</div>
+<main><aside class="library"><h2>کتابخانه قطعات</h2><p class="muted">کلیک کنید تا قطعه اضافه شود.</p><input id="libSearch" placeholder="جستجوی قطعه / BC547" aria-label="جستجو"><select id="libCategory"><option value="">همه دسته‌ها</option></select><label class="check"><input type="checkbox" id="libSupported"> فقط قابل شبیه‌سازی</label><p class="muted" id="libCount"></p><div id="library"></div><details><summary>شماتیک مرجع شما</summary><img class="reference" src="../assets/reference.webp" alt="شماتیک مرجع فلزیاب ترانزیستوری"><p>بازسازی اتصالات در نمونه سه‌ترانزیستوری موجود است. اندوکتانس و تزویج فرضی‌اند.</p></details></aside>
+<section class="work"><div class="toolbar"><input id="name" aria-label="نام پروژه"><div><button id="mode2" class="active">شماتیک ۲D</button><button id="mode3">آزمایش ۳D در هوا</button><button id="soilOpen" class="primary">آزمایش ۳D خاک</button><button id="discOpen" class="primary">تفکیک فلز و اسکن 3D</button><button id="scienceOpen">آزمایشگاه علمی خاک</button><button id="emOpen" class="primary">میدان فرکانسی 3D</button><button id="deviceOpen">مونتاژ دستگاه</button><button id="both">هر دو</button><button id="boardView">بردبورد</button></div></div><div class="toolbar sub"><div><button id="select" class="active">انتخاب / حرکت</button><button id="wire">سیم‌کشی</button><button id="delete">حذف انتخاب</button><button id="undo">بازگشت</button></div><button id="run" class="primary">▶ اجرای آزمایش</button><button id="runDC">تحلیل DC ترانزیستوری</button><button id="runTransient">تحلیل زمانی</button><button id="sound">🔇 فعال‌کردن صدا</button><button id="soundTest">تست صدا</button><small id="soundStatus" aria-live="polite">صدا خاموش</small></div><div id="hint" class="hint">برای اتصال، روی دو پایه قطعات کلیک کنید.</div>
+<div class="teacherbar"><button id="teachToggle" class="active">آموزش روی مدار</button><button id="labelToggle">برچسب توضیحی</button><button id="pinLabelsToggle" aria-pressed="false">شماره پایه‌های منتخب</button><button id="rotate3">چرخش ۹۰° قطعه در 3D</button><select id="practice" aria-label="تمرین خطا"><option value="">تمرین خطا (مدار نمونه)</option><option value="short">اتصال کوتاه باتری</option><option value="open">قطع سیم LED</option><option value="reverse">LED معکوس</option><option value="resistor">LED بدون مقاومت</option><option value="frequency">فرکانس نامناسب</option><option value="unsupported">قطعه بدون مدل محاسباتی</option></select></div><div id="teacherPanel"><div class="teachhead"><strong id="teacherTitle">راهنمای روی مدار</strong><span id="lessonCount"></span><button id="teacherExpand" aria-expanded="false">توضیحات بیشتر</button></div><p id="teacherBody"></p><div class="row"><button id="prevLesson">قبلی</button><button id="playLesson">▶ آموزش خودکار</button><button id="nextLesson">بعدی</button></div><div class="legend"><span style="color:#f78683">● تغذیه</span><span style="color:#75a9ff">● برگشت</span><span style="color:#f2ce74">● AC حسگر</span><span style="color:#76e0a6">● خروجی</span><span style="color:#54bcca">● سایر گره‌ها</span></div><small>حرکت خط فقط برای آموزش مسیر ارتباط است؛ جهت واقعی جریان نیست.</small></div><div id="views"><div id="schemPane" class="view"><div class="viewhead">شماتیک ویرایش‌پذیر <span>نام فارسی قطعات + شناسه استاندارد (R1، C1، Q1) · پایه‌ها فارسی · تقاطع سیم به معنی اتصال نیست</span></div><div class="zoomrow"><label>بزرگ‌نمایی نقشه <input type="range" id="zoomSchem" min="85" max="180" value="100" step="5"></label><button id="zoomFit" type="button">نمای کامل</button></div><div class="schemScroll" id="schemScroll"><svg id="schematic" viewBox="0 0 900 540" aria-label="شماتیک"></svg></div></div><div id="scenePane" class="view" hidden><div class="viewhead">میز آزمایش سه‌بعدی <span>نام فارسی قطعات و پایه‌ها همراه شناسه استاندارد · کشیدن: چرخش | چرخ ماوس: زوم</span></div><div class="feedbackbar"><span id="outputLed" class="output-lamp">چراغ: در انتظار</span><span id="outputBuzzer" class="output-lamp">بیزر: در انتظار</span></div><div id="sceneWrap"><canvas id="scene"></canvas><div id="labels"></div></div><div class="hint">هدف فلزی را با ماوس جابه‌جا کنید. فاصله عمودی از کویل با نوار سمت چپ تنظیم می‌شود.</div></div>
+<div id="breadboardPane" class="view" hidden><div class="viewhead">مونتاژ روی بردبورد <span>قطعات را بکشید تا جابه‌جا شوند؛ سیم‌ها از شماتیک فعلی پیروی می‌کنند.</span></div><div class="boardtools"><button id="boardAuto" class="primary">چیدمان خودکار</button><button id="boardCheck">بررسی جای‌گذاری و اتصال‌ها</button><span id="boardStatus">چیدمان مفهومی بردبورد</span></div><div class="boardScroll"><canvas id="boardCanvas" width="1240" height="610"></canvas></div><p class="muted">این نما برای آموزش جانمایی و ردیابی سیم‌هاست؛ footprint دقیق قطعات، ریل تغذیه و همه مدل‌های بردبورد هنوز به دیتاشیت و مدل برد واقعی وابسته‌اند.</p></div></div>
+<section id="timeLab" class="timelab" hidden>
+<div class="viewhead">آزمایشگاه شکل موج و تزویج <span>زمان بر حسب میلی‌ثانیه · نمونه‌های حل‌گر</span></div>
+<p class="muted">ابتدا زمان و گام را تعیین کنید. پس از ویرایش یا حرکت هدف، «اجرای آزمایش» را بزنید؛ نزدیک/دور کردن با دکمه‌ها نیز آزمایش را اجرا می‌کند.</p>
+<div class="timegrid"><label>مدت (ms)<input id="durationMs" type="number" min=".01" max="100" step=".1"></label><label>گام (µs)<input id="stepUs" type="number" min=".02" max="100" step=".05"></label><label>زمان افزایش تغذیه (µs)<input id="rampUs" type="number" min="0" max="100000" step="1"></label></div>
+<details open><summary>تزویج سیم‌پیچ‌ها (نسبت بدون واحد)</summary><div id="couplingRows"></div><div class="timegrid"><label>سلف اول<select id="coupleA"></select></label><label>سلف دوم<select id="coupleB"></select></label><label>ضریب k<input id="coupleK" type="number" min="-.99" max=".99" step=".01" value=".82"></label></div><button id="addCouple">افزودن / به‌روزرسانی تزویج</button><p class="muted">k مثبت: جهت مرجع یکسان، منفی: معکوس؛ مقدار باید اندازه‌گیری شود.</p></details>
+<div class="timegrid"><label>پراب مثبت<select id="probeA"></select></label><label>پراب منفی<select id="probeB"></select></label><label>نمایش<select id="scopeMode"><option value="voltage">ولتاژ اختلاف دو پایه</option><option value="current">جریان قطعه (در صورت وجود)</option></select></label></div>
+<div class="timegrid"><label>بازه نمایش<select id="scopeZoom"><option value="1">تمام بازه</option><option value=".25">۲۵٪ پایانی</option><option value=".1">۱۰٪ پایانی</option></select></label><label>قطعه جریان<select id="probeI"></select></label></div>
+<canvas id="scope" width="900" height="250" aria-label="اسیلوسکوپ مجازی"></canvas><div class="timegrid"><label>نشانگر زمان<input id="scopeCursor" type="range" min="0" max="100" value="100" step="1"></label><label class="check"><input type="checkbox" id="cursorOn"> ولتاژ لحظه‌ای پایه‌های قطعه منتخب روی شماتیک</label><div><button id="cursorPlay">▶ نمایش آهسته</button><small id="cursorReadout"></small></div></div><div id="scopeStats" class="hint">در انتظار محاسبه</div><div id="transientStats" class="metrics"></div>
+<div class="row"><button id="compareTarget">مقایسه بدون فلز / با هدف</button><button id="waveCSV">خروجی CSV شکل موج</button><button id="spiceTransient">خروجی SPICE گذرا</button></div><div id="compareResult" class="coach" aria-live="polite">مقایسه هنوز انجام نشده است.</div>
+</section><section id="advancedLab" class="advancedlab" hidden>
+<div class="viewhead">آزمایشگاه فیزیک کویل، PI/VLF و طراحی PCB <span>مدل‌های عددی مستقل از شماتیک؛ برای آموزش و مقایسه معماری‌ها</span></div>
+<div class="advancedtabs">
+<button data-adv-tab="pi" class="active">فلزیاب PI</button>
+<button data-adv-tab="vlf">فلزیاب VLF</button>
+<button data-adv-tab="coilPhysics">فیزیک کویل</button>
+<button data-adv-tab="vlfMulti">تفکیک چندفرکانسی</button>
+<button data-adv-tab="piAdvanced">PI پیشرفته</button>
+<button data-adv-tab="referenceDetector">مدار مرجع سه‌ترانزیستوری</button>
+<button data-adv-tab="pcb">طراحی PCB</button>
+<button data-adv-tab="assembly">مونتاژ 3D</button>
+<button data-adv-tab="engineering">محاسبات مهندسی</button>
+<button data-adv-tab="advice">دستیار طراحی</button>
+<button data-adv-tab="spice">ngspice</button>
+</div>
+<div id="piPane" class="advpane">
+<h3>آزمایش فلزیاب پالسی (Pulse Induction)</h3>
+<p class="muted">پالس جریان به کویل اعمال می‌شود؛ پس از قطع پالس، پاسخ حلقه رسانای معادل هدف اندازه‌گیری می‌شود.</p>
+<div class="advgrid">
+<label>ولتاژ پالس (V)<input id="piVoltage" type="number" value="9" min="1" max="30" step=".5"></label>
+<label>اندوکتانس کویل (µH)<input id="piCoilL" type="number" value="250" min="5" max="5000"></label>
+<label>مقاومت کویل (Ω)<input id="piCoilR" type="number" value="1.2" min=".05" max="100" step=".05"></label>
+<label>شعاع کویل (cm)<input id="piRadius" type="number" value="7.5" min="1" max="40" step=".5"></label>
+<label>عرض پالس (µs)<input id="piWidth" type="number" value="100" min="10" max="1000"></label>
+<label>زمان افت (µs)<input id="piDecay" type="number" value="500" min="50" max="5000"></label>
+<label>گام زمانی (µs)<input id="piStep" type="number" value=".5" min=".05" max="10" step=".05"></label>
+<label>آستانه (mV)<input id="piThreshold" type="number" value="15" min=".1" max="2000" step=".5"></label>
+<label>جنس هدف<select id="piMaterial"></select></label>
+<label>قطر هدف (cm)<input id="piDiameter" type="number" value="3" min=".2" max="40" step=".2"></label>
+<label>فاصله از کویل (cm)<input id="piDistance" type="number" value="2" min="0" max="100" step=".1"></label>
+<label>ضخامت هدف (mm)<input id="piThickness" type="number" value=".5" min=".05" max="10" step=".05"></label>
+<label>زاویه هدف (°)<input id="piTilt" type="number" value="0" min="0" max="90"></label>
+</div>
+<div class="row"><button id="piRun" class="primary">اجرای آزمایش PI</button><button id="piCsv">خروجی CSV</button></div>
+<canvas id="piChart" width="960" height="260"></canvas><div id="piResult" class="coach">برای شروع، آزمایش PI را اجرا کنید.</div>
+</div>
+<div id="vlfPane" class="advpane" hidden>
+<h3>آزمایش فلزیاب فرکانس بسیار پایین (VLF)</h3>
+<p class="muted">تغییر دامنه و فاز جریان کویل در اثر امپدانس بازتابی حلقه رسانای هدف محاسبه می‌شود.</p>
+<div class="advgrid">
+<label>ولتاژ تحریک (V peak)<input id="vlfVoltage" type="number" value="1" min=".01" max="20" step=".1"></label>
+<label>فرکانس (Hz)<input id="vlfFrequency" type="number" value="12000" min="100" max="500000" step="100"></label>
+<label>اندوکتانس کویل (µH)<input id="vlfCoilL" type="number" value="250" min="5" max="5000"></label>
+<label>مقاومت کویل (Ω)<input id="vlfCoilR" type="number" value="2.2" min=".05" max="100" step=".1"></label>
+<label>شعاع کویل (cm)<input id="vlfRadius" type="number" value="7.5" min="1" max="40" step=".5"></label>
+<label>آستانه تغییر فاز (°)<input id="vlfPhaseThreshold" type="number" value=".1" min=".01" max="45" step=".01"></label>
+<label>جنس هدف<select id="vlfMaterial"></select></label>
+<label>قطر هدف (cm)<input id="vlfDiameter" type="number" value="3" min=".2" max="40" step=".2"></label>
+<label>فاصله از کویل (cm)<input id="vlfDistance" type="number" value="2" min="0" max="100" step=".1"></label>
+<label>ضخامت هدف (mm)<input id="vlfThickness" type="number" value=".5" min=".05" max="10" step=".05"></label>
+<label>زاویه هدف (°)<input id="vlfTilt" type="number" value="0" min="0" max="90"></label>
+</div>
+<div class="row"><button id="vlfRun" class="primary">اجرای آزمایش VLF</button><button id="vlfCsv">خروجی CSV</button></div>
+<canvas id="vlfChart" width="960" height="260"></canvas><div id="vlfResult" class="coach">برای شروع، آزمایش VLF را اجرا کنید.</div>
+</div>
+<div id="coilPhysicsPane" class="advpane" hidden>
+<h3>مدل فیزیکی و طراحی کویل</h3>
+<p class="muted">تخمین هندسی اندوکتانس، مقاومت مس، اثر پوستی، Q، میدان مرکز کویل و فرکانس تشدید. مدل Wheeler و تقریب سیم گرد؛ برای ساخت نهایی باید اندازه‌گیری شود.</p>
+<div class="advgrid">
+<label>هندسه<select id="cpGeometry"><option value="flat">کویل تخت مارپیچ</option><option value="solenoid">کویل استوانه‌ای چندلایه</option></select></label>
+<label>تعداد دور<input id="cpTurns" type="number" value="120" min="1" max="5000"></label>
+<label>قطر سیم (mm)<input id="cpWire" type="number" value="0.30" min="0.05" max="5" step="0.01"></label>
+<label>فاصله عایقی بین دورها (mm)<input id="cpSpacing" type="number" value="0.05" min="0" max="5" step="0.01"></label>
+<label>قطر داخلی (cm)<input id="cpDin" type="number" value="1.5" min="0.1" max="100"></label>
+<label>قطر خارجی (cm)<input id="cpDout" type="number" value="12" min="0.2" max="150"></label>
+<label>قطر استوانه (cm)<input id="cpDiameter" type="number" value="1" min="0.1" max="100"></label>
+<label>طول سیم‌پیچ (cm)<input id="cpLength" type="number" value="3" min="0.1" max="200"></label>
+<label>دمای مس (°C)<input id="cpTemp" type="number" value="20" min="-40" max="180"></label>
+<label>جریان کویل (A)<input id="cpCurrent" type="number" value="0.1" min="0" max="30" step="0.01"></label>
+<label>فرکانس کاری (Hz)<input id="cpFrequency" type="number" value="20000" min="1" max="2000000"></label>
+<label>نفوذپذیری مؤثر هسته (μr)<input id="cpCore" type="number" value="1" min="1" max="50" step="0.1"></label>
+<label>خازن خارجی تشدید (nF؛ صفر=ندارد)<input id="cpCap" type="number" value="3.3" min="0" max="1000000" step="0.1"></label>
+</div>
+<div class="row"><button id="cpRun" class="primary">محاسبه مدل فیزیکی کویل</button><button id="cpUse">استفاده از L و R در آزمایش PI/VLF</button></div>
+<div id="cpResult" class="coach">پارامترها را وارد و محاسبه را اجرا کنید.</div>
+</div>
+<div id="vlfMultiPane" class="advpane" hidden>
+<h3>تفکیک چندفرکانسی VLF</h3>
+<p class="muted">پاسخ فاز و دامنه در چند فرکانس با مدل حلقه رسانای معادل مقایسه می‌شود. نتیجه فقط گروه احتمالی ماده است؛ طلا، مس و نقره را نمی‌توان با این مدل به‌طور قطعی از هم شناخت.</p>
+<div class="advgrid">
+<label>جنس هدف برای آزمایش<select id="vmMaterial"></select></label>
+<label>فرکانس‌ها (Hz؛ با کاما جدا کنید)<input id="vmFrequencies" value="5000,10000,20000,40000,80000"></label>
+<label>اندوکتانس کویل (µH)<input id="vmCoilL" type="number" value="250" min="5" max="10000"></label>
+<label>مقاومت کویل (Ω)<input id="vmCoilR" type="number" value="2.2" min="0.02" max="100" step="0.1"></label>
+<label>شعاع کویل (cm)<input id="vmRadius" type="number" value="7.5" min="1" max="40" step="0.5"></label>
+<label>تعداد دور کویل<input id="vmTurns" type="number" value="30" min="1" max="5000"></label>
+<label>قطر هدف (cm)<input id="vmDiameter" type="number" value="3" min="0.2" max="60" step="0.2"></label>
+<label>ضخامت هدف (mm)<input id="vmThickness" type="number" value="0.5" min="0.05" max="20" step="0.05"></label>
+<label>فاصله هدف (cm)<input id="vmDistance" type="number" value="2" min="0" max="100" step="0.1"></label>
+<label>فاصله جانبی (cm)<input id="vmOffset" type="number" value="0" min="0" max="100" step="0.1"></label>
+<label>زاویه هدف (°)<input id="vmTilt" type="number" value="0" min="0" max="90"></label>
+</div>
+<div class="row"><button id="vmRun" class="primary">اجرای تفکیک چندفرکانسی</button><button id="vmCsv">خروجی CSV</button></div>
+<canvas id="vmChart" width="960" height="260"></canvas><div id="vmResult" class="coach">برای شروع، جنس هدف را انتخاب و آزمایش را اجرا کنید.</div>
+</div>
+<div id="piAdvancedPane" class="advpane" hidden>
+<h3>آزمایشگاه PI پیشرفته</h3>
+<p class="muted">مدل گذرای دو حلقه R-L کوپل‌شده با درایور پالس، کلمپ افت، blanking، بازیابی ورودی، نویز RMS و پنجره نمونه‌برداری. مدل کلید قدرت و تقویت‌کننده واقعی هنوز کامل نیست.</p>
+<div class="advgrid">
+<label>ولتاژ پالس (V)<input id="paVoltage" type="number" value="9" min="1" max="40"></label>
+<label>اندوکتانس کویل (µH)<input id="paL" type="number" value="250" min="5" max="10000"></label>
+<label>مقاومت کویل (Ω)<input id="paR" type="number" value="1.2" min="0.03" max="100" step="0.05"></label>
+<label>مقاومت درایور (Ω)<input id="paDriveR" type="number" value="0.15" min="0.01" max="10" step="0.01"></label>
+<label>شعاع کویل (cm)<input id="paRadius" type="number" value="7.5" min="1" max="40" step="0.5"></label>
+<label>تعداد دور<input id="paTurns" type="number" value="30" min="1" max="3000"></label>
+<label>عرض پالس (µs)<input id="paWidth" type="number" value="100" min="10" max="2000"></label>
+<label>زمان افت (µs)<input id="paDecay" type="number" value="600" min="50" max="10000"></label>
+<label>گام زمانی (µs)<input id="paStep" type="number" value="0.5" min="0.05" max="5" step="0.05"></label>
+<label>ولتاژ کلمپ (V)<input id="paClamp" type="number" value="24" min="1" max="100"></label>
+<label>Blanking (µs)<input id="paBlank" type="number" value="25" min="0" max="500"></label>
+<label>تأخیر نمونه‌برداری (µs)<input id="paDelay" type="number" value="40" min="0" max="2000"></label>
+<label>نویز RMS (mV)<input id="paNoise" type="number" value="0.5" min="0" max="100" step="0.1"></label>
+<label>تعداد میانگین‌گیری<input id="paAverages" type="number" value="8" min="1" max="256"></label>
+<label>آستانه (mV)<input id="paThreshold" type="number" value="0.8" min="0.1" max="2000" step="0.1"></label>
+<label>جنس هدف<select id="paMaterial"></select></label>
+<label>قطر هدف (cm)<input id="paDiameter" type="number" value="3" min="0.2" max="60" step="0.2"></label>
+<label>فاصله هدف (cm)<input id="paDistance" type="number" value="2" min="0" max="100" step="0.1"></label>
+<label>ضخامت هدف (mm)<input id="paThickness" type="number" value="0.5" min="0.05" max="20" step="0.05"></label>
+<label>زاویه هدف (°)<input id="paTilt" type="number" value="0" min="0" max="90"></label>
+<label>بازیابی ورودی اولیه (mV)<input id="paRecovery" type="number" value="20" min="0" max="5000"></label>
+<label>ثابت زمانی بازیابی (µs)<input id="paRecoveryTau" type="number" value="18" min="1" max="500"></label>
+</div>
+<div class="row"><button id="paRun" class="primary">اجرای مدل PI پیشرفته</button><button id="paCsv">خروجی CSV</button></div>
+<canvas id="paChart" width="960" height="260"></canvas><div id="paResult" class="coach">برای شروع، آزمایش PI پیشرفته را اجرا کنید.</div>
+</div>
+<div id="referenceDetectorPane" class="advpane" hidden>
+<h3>شبیه‌سازی گذرای مدار مرجع سه‌ترانزیستوری</h3>
+<p class="muted">این بخش مدار بازسازی‌شده T1/T2/T3 را با مدل غیرخطی BJT، کویل‌های تزویج‌شده و حلقه رسانای معادل هدف، در دو حالت بدون فلز و با فلز حل می‌کند. روشن شدن LED واقعی مدار جدا از عبور امضای فرکانسی از آستانه گزارش می‌شود.</p>
+<div class="advgrid">
+<label>جنس هدف<select id="rdMaterial"></select></label>
+<label>قطر هدف (cm)<input id="rdDiameter" type="number" value="3" min="0.2" max="40" step="0.2"></label>
+<label>فاصله از کویل (cm)<input id="rdDistance" type="number" value="2" min="0.2" max="100" step="0.1"></label>
+<label>ضخامت هدف (mm)<input id="rdThickness" type="number" value="0.5" min="0.05" max="20" step="0.05"></label>
+<label>فاصله جانبی (cm)<input id="rdOffset" type="number" value="0" min="0" max="100" step="0.1"></label>
+<label>زاویه هدف (°)<input id="rdTilt" type="number" value="0" min="0" max="90"></label>
+<label>اندوکتانس کویل L1 (µH)<input id="rdL" type="number" value="1000" min="5" max="10000"></label>
+<label>مقاومت کویل L1 (Ω)<input id="rdR" type="number" value="5" min="0.03" max="100" step="0.05"></label>
+<label>شعاع کویل (cm)<input id="rdRadius" type="number" value="1.5" min="0.2" max="30" step="0.1"></label>
+<label>ضریب تزویج L1/L2<input id="rdCoupling" type="number" value="0.82" min="0.01" max="0.99" step="0.01"></label>
+<label>آستانه تغییر فرکانس (Hz)<input id="rdThreshold" type="number" value="250" min="1" max="100000"></label>
+<label>گام زمانی (µs)<input id="rdStep" type="number" value="0.25" min="0.05" max="2" step="0.05"></label>
+<label>مدت شبیه‌سازی (ms)<input id="rdDuration" type="number" value="1.2" min="0.1" max="3" step="0.1"></label>
+</div>
+<div class="row"><button id="rdRun" class="primary">حل مدار بدون فلز و با فلز</button><button id="rdCsv">خروجی CSV خلاصه</button></div>
+<canvas id="rdChart" width="960" height="260"></canvas><div id="rdResult" class="coach">برای شروع، مدل مدار مرجع را اجرا کنید.</div>
+</div>
+<div id="pcbPane" class="advpane" hidden>
+<h3>طراحی PCB، پیش‌بررسی DRC و خروجی KiCad</h3>
+<p class="muted">قطعات پروژه به footprint تبدیل می‌شوند؛ پیش‌بررسی هندسی، قوانین KiCad، فایل بومی .kicad_pcb و بسته Gerber/Drill تولید می‌شود. فوت‌پرینت عمومی برای ساخت نهایی تأییدشده نیست.</p>
+<div class="advgrid">
+<label>عرض برد (mm)<input id="pcbWidth" type="number" value="160" min="40" max="300"></label>
+<label>ارتفاع برد (mm)<input id="pcbHeight" type="number" value="120" min="30" max="250"></label>
+<label>عرض مسیر مس (mm)<input id="pcbTrack" type="number" value="0.7" min="0.2" max="2" step="0.05"></label>
+<label>فاصله ایمنی (mm)<input id="pcbClearance" type="number" value="0.35" min="0.2" max="1.5" step="0.05"></label>
+</div>
+<div class="row"><button id="packageAudit">بررسی پایه‌های فیزیکی</button><button id="pcbAuto" class="primary">چیدمان و مسیریابی خودکار</button><button id="pcbCheck">اجرای DRC</button><button id="pcbExport">خروجی بسته Gerber + Drill</button><button id="pcbExportKicad" class="primary">خروجی پروژه KiCad + قوانین DRC</button><button id="pcbLinkedExport" class="primary">پروژه کامل KiCad (شماتیک + PCB + STEP)</button><button id="pcbTopology">تطبیق شماتیک و PCB</button><button id="pcbNativeDrc">اجرای DRC بومی KiCad</button></div>
+<div id="packageAuditResult" class="coach">برای مشاهده نگاشت پایه‌های شماتیک به پایه‌های فیزیکی، بررسی پایه‌های فیزیکی را بزنید.</div><div id="pcbStatus" class="coach">ابتدا پروژه شماتیک را باز کنید و چیدمان PCB را بسازید.</div>
+<div id="kicadNativeStatus" class="coach">در حال بررسی نصب KiCad CLI...</div>
+<section class="pcbEngineering">
+<h4>تحلیل جریان، افت ولتاژ و حرارت مسیرهای PCB</h4>
+<p class="muted">جریان هر شبکه را از مدار واقعی یا اندازه‌گیری وارد کنید. مقدار خالی، صفر فرض نمی‌شود.</p>
+<div class="advgrid">
+<label>ضخامت مس (oz)<select id="pcbCopperOz"><option value="0.5">۰٫۵ oz</option><option value="1" selected>۱ oz</option><option value="2">۲ oz</option><option value="3">۳ oz</option><option value="4">۴ oz</option></select></label>
+<label>دمای محیط (°C)<input id="pcbAmbient" type="number" value="25" min="-20" max="100" step="1"></label>
+<label>افزایش دمای مجاز (°C)<input id="pcbTempRise" type="number" value="10" min="1" max="100" step="1"></label>
+</div>
+<div id="pcbCurrentInputs" class="coach">ابتدا چیدمان PCB را بسازید تا شبکه‌ها و مسیرها شناسایی شوند.</div>
+<div class="row"><button id="pcbEngineeringRun" class="primary">تحلیل جریان و حرارت</button><button id="pcbEngineeringCsv">خروجی گزارش CSV</button></div>
+<div id="pcbEngineeringResult" class="coach">گزارش تحلیل هنوز تولید نشده است.</div>
+</section>
+<div class="pcbgrid"><div><strong>نمای دوبعدی PCB</strong><canvas id="pcbCanvas" width="1100" height="650"></canvas></div><div><strong>گزارش DRC</strong><div id="pcbIssues" class="coach">گزارش هنوز تولید نشده است.</div></div></div>
+<p class="muted">قطعات را در نمای دوبعدی بکشید تا جابه‌جا شوند؛ سپس پیش‌بررسی را دوباره اجرا کنید. پس از خروجی KiCad، DRC بومی را در KiCad اجرا کنید.</p>
+</div>
+<div id="assemblyPane" class="advpane" hidden>
+<h3>مونتاژ سه‌بعدی برد و قطعات</h3>
+<p class="muted">نمای ایزومتریک از ضخامت برد، پدهای مسی، سوراخ‌ها، بدنه قطعات، پایه‌ها و مسیرهای دو لایه. با کشیدن ماوس زاویه دید را تغییر دهید.</p>
+<details class="cad-tools" open><summary>مدل CAD واقعی (STEP) — ابزار واردکردن و تنظیم مدل</summary><p class="muted" id="cadStatus">در حال بررسی موتور CAD…</p><div class="row"><label>قطعه روی برد<select id="cadPart"></select></label><label>فایل سازنده<input type="file" id="cadFile" accept=".step,.stp"></label><button id="cadImport">وارد کردن STEP</button><button id="cadExample">نمونه آموزشی TO-92</button></div><div class="row cad-offsets"><label>جابجایی X (mm)<input type="number" id="cadX" value="0" step="0.1"></label><label>جابجایی Y (mm)<input type="number" id="cadY" value="0" step="0.1"></label><label>ارتفاع Z (mm)<input type="number" id="cadZ" value="0" step="0.1"></label><label>چرخش Z (°)<input type="number" id="cadRz" value="0" step="5"></label><button id="cadApply">اعمال جایگاه</button><button id="cadRemove">حذف مدل از قطعه</button></div><div id="cadInfo" class="muted">ابتدا چیدمان PCB را بسازید. مدل با مقیاس واقعی و بدون تغییر خودکار ابعاد نمایش داده می‌شود.</div><canvas id="cadPreview" width="650" height="280" aria-label="پیش نمایش هندسه STEP"></canvas></details><canvas id="pcb3dCanvas" width="1100" height="650"></canvas>
+<div class="row"><button id="assemblyReset">بازنشانی زاویه</button><span id="assemblyStatus" class="muted">پس از ساخت چیدمان PCB، مدل سه‌بعدی اینجا نمایش داده می‌شود.</span></div>
+</div>
+<div id="engineeringPane" class="advpane" hidden>
+<h3>ماشین‌حساب‌های مهندسی</h3>
+<div class="calcgrid">
+<div class="calcbox"><strong>قانون اهم</strong><label>ولتاژ (V)<input id="ohmV" type="number" value="9"></label><label>مقاومت (Ω)<input id="ohmR" type="number" value="1000"></label><button id="calcOhm">محاسبه</button><p id="ohmOut"></p></div>
+<div class="calcbox"><strong>مقاومت محافظ LED</strong><label>ولتاژ منبع<input id="ledSupply" type="number" value="9"></label><label>افت LED (V)<input id="ledVf" type="number" value="1.9"></label><label>جریان هدف (mA)<input id="ledMa" type="number" value="10"></label><button id="calcLed">محاسبه</button><p id="ledOut"></p></div>
+<div class="calcbox"><strong>فرکانس تشدید LC</strong><label>اندوکتانس (µH)<input id="lcL" type="number" value="100"></label><label>ظرفیت (nF)<input id="lcC" type="number" value="3.3"></label><button id="calcLc">محاسبه</button><p id="lcOut"></p></div>
+<div class="calcbox"><strong>ثابت زمانی RC</strong><label>مقاومت (Ω)<input id="rcR" type="number" value="10000"></label><label>ظرفیت (µF)<input id="rcC" type="number" value="47"></label><button id="calcRc">محاسبه</button><p id="rcOut"></p></div>
+</div>
+<div class="calcbox coilcalc"><strong>طراحی تقریبی کویل و تخمین اندوکتانس</strong>
+<div class="advgrid">
+<label>هندسه<select id="coilGeometry"><option value="flat">کویل تخت مارپیچ</option><option value="solenoid">سیم‌پیچ استوانه‌ای</option></select></label>
+<label>تعداد دور<input id="coilTurns" type="number" value="120" min="1" max="5000"></label>
+<label>قطر داخلی (cm)<input id="coilDin" type="number" value="1.5"></label>
+<label>قطر خارجی (cm)<input id="coilDout" type="number" value="12"></label>
+<label>قطر سیم (mm)<input id="coilWire" type="number" value=".3"></label>
+<label>طول سیم‌پیچ (cm)<input id="coilLength" type="number" value="3"></label>
+<label>خازن تشدید (nF)<input id="coilCap" type="number" value="3.3"></label>
+</div><button id="calcCoil" class="primary">محاسبه کویل</button><p id="coilOut"></p></div>
+<div class="calcbox thermalcalc"><strong>برآورد توان و دمای پیوند قطعه</strong>
+<p class="muted">مقادیر θJA، توان نامی و حداکثر دمای پیوند را از دیتاشیت همان قطعه وارد کنید.</p>
+<div class="advgrid">
+<label>افت ولتاژ قطعه (V)<input id="thVoltage" type="number" value="0.7" min="0" max="1000" step="0.01"></label>
+<label>جریان قطعه (A)<input id="thCurrent" type="number" value="0.05" min="0" max="1000" step="0.001"></label>
+<label>مقاومت حرارتی θJA (°C/W)<input id="thTheta" type="number" value="200" min="0.1" max="1000" step="1"></label>
+<label>دمای محیط (°C)<input id="thAmbient" type="number" value="25" min="-20" max="150"></label>
+<label>حداکثر دمای پیوند (°C)<input id="thMaxJunction" type="number" value="150" min="50" max="250"></label>
+<label>توان نامی قطعه (W)<input id="thRatedPower" type="number" value="0.5" min="0.001" max="10000" step="0.01"></label>
+</div><button id="calcThermal" class="primary">محاسبه توان و دما</button><p id="thermalOut"></p></div>
+</div>
+<div id="advicePane" class="advpane" hidden>
+<h3>دستیار پیشنهاد طراحی</h3><p class="muted">قواعد تکمیلی برای انتخاب قطعه، حفاظت، بای‌پس، گیت ماسفت و شبکه کویل. پیشنهادها تأیید مهندسی نیستند.</p>
+<button id="getAdvice" class="primary">بررسی پروژه فعلی</button><div id="adviceOut" class="coach">پروژه فعلی را تحلیل کنید تا پیشنهادها نمایش داده شوند.</div>
+</div>
+<div id="spicePane" class="advpane" hidden>
+<h3>اتصال اختیاری به ngspice</h3><p id="spiceStatus" class="coach">در حال بررسی نصب ngspice...</p>
+<div class="row"><button id="spiceRefresh">بررسی دوباره</button><button id="spiceRun" class="primary">اجرای نت‌لیست پروژه فعلی با ngspice</button><button id="spiceExport">دانلود فایل CIR</button></div>
+<pre id="spiceLog" class="spicelog">گزارش اجرای SPICE در این قسمت نمایش داده می‌شود.</pre>
+<p class="muted">ngspice همراه نرم‌افزار نصب نمی‌شود. اگر نصب نباشد، اجرای مستقیم ممکن نیست؛ اما فایل .cir قابل خروجی است. نت‌لیست مدل‌های عمومی دارد و ممکن است با حل‌گر پایتون نتایج یکسان ندهد.</p>
+</div>
+</section>
+<div id="analysisMode" class="hint">حالت حل‌گر: در انتظار اجرا</div><div class="metrics"><div><span>دامنه سیگنال</span><strong id="sig">—</strong><small>ولتاژ پیک</small></div><div><span>اندوکتانس کویل</span><strong id="ind">—</strong><small>µH</small></div><div><span>جریان LED</span><strong id="current">—</strong><small>mA</small></div><div><span>خروجی مدار</span><strong id="alarm">—</strong><small id="alarmDetail">در انتظار محاسبه</small></div></div>
+<div class="plotbox"><div class="viewhead">سیگنال محاسبه‌شده و آستانه <span>نمودار دامنه، نه اندازه‌گیری آزمایشگاهی</span></div><canvas id="plot" width="820" height="145"></canvas></div><details class="advanced" id="report"><summary>نتایج مهندسی و نت‌لیست</summary><button id="spice">خروجی SPICE مدار LC (خطی)</button><button id="spiceFull">خروجی SPICE ترانزیستوری</button><button id="bom">لیست قطعات CSV</button><div id="table"></div></details></section>
+<aside class="inspector"><h2>دستیار آزمایش</h2><div class="coach" id="coach">ابتدا مدار نمونه را اجرا کنید.</div><h3>هدف آزمایش سه‌بعدی</h3><label>جنس هدف<select id="material"></select></label><label>فاصله عمودی از کویل <output id="distanceVal"></output><input id="distance" type="range" min="0.2" max="25" step="0.1"></label><label>قطر هدف <output id="diameterVal"></output><input id="diameter" type="range" min="0.2" max="12" step="0.2"></label><label>فاصله جانبی <output id="offsetVal"></output><input id="offset" type="range" min="0" max="15" step="0.1"></label><label>زاویه هدف <output id="tiltVal"></output><input id="tilt" type="range" min="0" max="90" step="1"></label><div class="row"><button id="near">نزدیک کن</button><button id="far">دور کن</button></div><button id="calibrate">تنظیم آستانه از سیگنال پایه</button><h3>تنظیمات مدار</h3><label><span id="freqHint">فرکانس تحریک (kHz)</span><input type="number" id="freq" min="0.1" max="2000" step="1"></label><div id="properties" class="coach">یک قطعه یا سیم انتخاب کنید.</div><h3>ناظر هوشمند مدار</h3><div id="issueCount" class="muted"></div><div id="issueList"></div><h3>نتایج حل‌گر</h3><div id="messages"></div></aside></main><footer>Python MNA + Transient + Datasheet Package Library + Pin Audit + 3D Assembly + Coil Physics + PI/VLF + PCB Engineering · فارسی · آفلاین · مدل‌ها آموزشی‌اند و پیش از ساخت واقعی باید با دیتاشیت و اندازه‌گیری اعتبارسنجی شوند.</footer><script src="locale-en.js"></script><script src="language.js"></script><script src="renderer.js"></script><script src="teacher.js"></script><script src="time_lab.js"></script><script src="main.js"></script><script src="advanced.js"></script><script src="next_lab.js"></script><script src="soil_ui.js"></script><script src="mechanical_ui.js"></script><script src="science_ui.js"></script><script src="em_ui.js"></script><script src="discrimination_ui.js"></script></body></html>

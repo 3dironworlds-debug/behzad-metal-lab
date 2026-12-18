@@ -1,0 +1,1349 @@
+[
+  {
+    "input": {
+      "project": {
+        "name": "فلزیاب آزمایشی LC",
+        "parts": [
+          {
+            "id": "VAC1",
+            "type": "ac",
+            "label": "VAC1",
+            "x": 100,
+            "y": 115,
+            "px": -6,
+            "pz": -2.7,
+            "value": 1
+          },
+          {
+            "id": "R1",
+            "type": "resistor",
+            "label": "R1",
+            "x": 270,
+            "y": 115,
+            "px": -3,
+            "pz": -2.7,
+            "value": 4.7
+          },
+          {
+            "id": "C1",
+            "type": "capacitor",
+            "label": "C1",
+            "x": 450,
+            "y": 115,
+            "px": 0,
+            "pz": -2.7,
+            "value": 25.33
+          },
+          {
+            "id": "L1",
+            "type": "coil",
+            "label": "L1",
+            "x": 630,
+            "y": 115,
+            "px": 5,
+            "pz": -1,
+            "value": 100,
+            "esr": 1,
+            "radius": 5
+          },
+          {
+            "id": "BAT1",
+            "type": "battery",
+            "label": "BAT1",
+            "x": 100,
+            "y": 340,
+            "px": -6,
+            "pz": 2.7,
+            "value": 9
+          },
+          {
+            "id": "SW1",
+            "type": "switch",
+            "label": "SW1",
+            "x": 270,
+            "y": 340,
+            "px": -3,
+            "pz": 2.7,
+            "value": 1
+          },
+          {
+            "id": "DET1",
+            "type": "detector",
+            "label": "DET1",
+            "x": 450,
+            "y": 340,
+            "px": 0,
+            "pz": 1,
+            "value": 0.72
+          },
+          {
+            "id": "R2",
+            "type": "resistor",
+            "label": "R2",
+            "x": 625,
+            "y": 310,
+            "px": 2.5,
+            "pz": 2.7,
+            "value": 470
+          },
+          {
+            "id": "LED1",
+            "type": "led",
+            "label": "LED1",
+            "x": 790,
+            "y": 310,
+            "px": 5,
+            "pz": 2.7,
+            "value": 1.9
+          },
+          {
+            "id": "BZ1",
+            "type": "buzzer",
+            "label": "BZ1",
+            "x": 625,
+            "y": 440,
+            "px": 7,
+            "pz": 2.7,
+            "value": 1000
+          }
+        ],
+        "wires": [
+          {
+            "a": "VAC1",
+            "pa": 0,
+            "b": "R1",
+            "pb": 0,
+            "route": [
+              [
+                41,
+                157
+              ],
+              [
+                211,
+                157
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 1,
+            "b": "C1",
+            "pb": 0
+          },
+          {
+            "a": "C1",
+            "pa": 1,
+            "b": "L1",
+            "pb": 0
+          },
+          {
+            "a": "L1",
+            "pa": 1,
+            "b": "VAC1",
+            "pb": 1,
+            "route": [
+              [
+                689,
+                50
+              ],
+              [
+                159,
+                50
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 0,
+            "b": "DET1",
+            "pb": 0,
+            "route": [
+              [
+                211,
+                210
+              ],
+              [
+                355,
+                210
+              ],
+              [
+                355,
+                315
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 1,
+            "route": [
+              [
+                329,
+                195
+              ],
+              [
+                350,
+                195
+              ],
+              [
+                350,
+                365
+              ]
+            ]
+          },
+          {
+            "a": "BAT1",
+            "pa": 0,
+            "b": "SW1",
+            "pb": 0,
+            "route": [
+              [
+                41,
+                391
+              ],
+              [
+                211,
+                391
+              ]
+            ]
+          },
+          {
+            "a": "SW1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 2,
+            "route": [
+              [
+                340,
+                340
+              ],
+              [
+                340,
+                263
+              ],
+              [
+                450,
+                263
+              ]
+            ]
+          },
+          {
+            "a": "BAT1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 3,
+            "route": [
+              [
+                159,
+                500
+              ],
+              [
+                450,
+                500
+              ]
+            ]
+          },
+          {
+            "a": "VAC1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": []
+          },
+          {
+            "a": "DET1",
+            "pa": 4,
+            "b": "R2",
+            "pb": 0,
+            "route": [
+              [
+                540,
+                340
+              ],
+              [
+                540,
+                310
+              ]
+            ]
+          },
+          {
+            "a": "R2",
+            "pa": 1,
+            "b": "LED1",
+            "pb": 0
+          },
+          {
+            "a": "LED1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": [
+              [
+                870,
+                310
+              ],
+              [
+                870,
+                515
+              ],
+              [
+                159,
+                515
+              ]
+            ]
+          },
+          {
+            "a": "DET1",
+            "pa": 4,
+            "b": "BZ1",
+            "pb": 0,
+            "route": [
+              [
+                550,
+                340
+              ],
+              [
+                550,
+                440
+              ]
+            ]
+          },
+          {
+            "a": "BZ1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": [
+              [
+                684,
+                500
+              ],
+              [
+                159,
+                500
+              ]
+            ]
+          }
+        ],
+        "frequency": 100000,
+        "target": {
+          "material": "copper",
+          "diameter": 8,
+          "distance": 15,
+          "offset": 0,
+          "tilt": 0
+        },
+        "version": 1
+      },
+      "soil": {
+        "profile": "forest",
+        "depth_cm": 29.95,
+        "height_cm": 2
+      },
+      "material": "copper",
+      "diameter_cm": 3,
+      "thickness_mm": 1
+    },
+    "result": {
+      "soil": {
+        "profile": "forest",
+        "height_cm": 2.0,
+        "depth_cm": 29.95,
+        "offset_cm": 0.0,
+        "tank_depth_cm": 30.0,
+        "sigma": 0.015,
+        "chi": 0.0008,
+        "loss": 0.0001,
+        "eps": 16.0
+      },
+      "physics": {
+        "delta_R_ohm": 0.0004165584321246585,
+        "delta_L_uH": 0.004533684901638597,
+        "target_factor": 1.000004150564843,
+        "target_phase_deg": -0.032542414831892755,
+        "skin_depth_m": 12.989751825262513,
+        "ground_Z_ohm": [
+          0.0004165584321246585,
+          0.002848598236135756
+        ]
+      },
+      "baseline": {
+        "leds": {
+          "LED1": {
+            "on": false,
+            "current_mA": 0,
+            "voltage": 0.0
+          }
+        },
+        "buzzers": {
+          "BZ1": {
+            "on": false,
+            "voltage": 0.0,
+            "current_mA": 0.0
+          }
+        },
+        "signal_V": 0.8245010348084034,
+        "frequency_Hz": null,
+        "coil": {
+          "L_uH": 100.00453368490162,
+          "R_ohm": 1.0004165584321247,
+          "k": 0,
+          "loss_ohm": 0.0,
+          "delta_L_uH": 0.0
+        },
+        "detector": {
+          "signal": 0.8245010348084034,
+          "baseline": 0.8245010348084034,
+          "threshold": 0.72,
+          "supply": 8.99995500018,
+          "trigger": false,
+          "valid": true
+        },
+        "warnings": []
+      },
+      "target": {
+        "leds": {
+          "LED1": {
+            "on": false,
+            "current_mA": 0,
+            "voltage": 0.0
+          }
+        },
+        "buzzers": {
+          "BZ1": {
+            "on": false,
+            "voltage": 0.0,
+            "current_mA": 0.0
+          }
+        },
+        "signal_V": 0.8245009653383067,
+        "frequency_Hz": null,
+        "coil": {
+          "L_uH": 100.00451813955637,
+          "R_ohm": 1.000417042348026,
+          "k": 0.0003947594550496796,
+          "loss_ohm": 4.839159013026114e-07,
+          "delta_L_uH": -1.554534525579377e-05
+        },
+        "detector": {
+          "signal": 0.8245009653383067,
+          "baseline": 0.8245010348084034,
+          "threshold": 0.72,
+          "supply": 8.99995500018,
+          "trigger": false,
+          "valid": true
+        },
+        "warnings": []
+      },
+      "baseline_alarm": false,
+      "target_alarm": false,
+      "mode": "ac",
+      "note": "مقادیر پیش‌فرض نمونه آموزشی‌اند، نه اندازه‌گیری محل واقعی. مدل لایه تخت با پهنای نامحدود و هوای زیر آن است؛ دیواره شیشه، لبه مخزن، ناهمگنی، رفتار غیرخطی کانی، اثر خاک بر سیم‌پیچ فریت و نویز محیط به‌صورت کامل حل نمی‌شوند. پاسخ هدف مدل حلقه معادل است؛ برای گذرا امپدانس خاک در فرکانس مرجع به R/L معادل تبدیل می‌شود، نه پاسخ پهن‌باند PI.",
+      "distance_cm": 31.95,
+      "sources": [
+        "https://www.mdpi.com/2072-4292/15/7/1772",
+        "https://www.epa.gov/environmental-geophysics/electrical-methods",
+        "https://www.usgs.gov/publications/electrical-and-magnetic-properties-rock-and-soil"
+      ]
+    }
+  },
+  {
+    "input": {
+      "project": {
+        "name": "فلزیاب آزمایشی LC",
+        "parts": [
+          {
+            "id": "VAC1",
+            "type": "ac",
+            "label": "VAC1",
+            "x": 100,
+            "y": 115,
+            "px": -6,
+            "pz": -2.7,
+            "value": 1
+          },
+          {
+            "id": "R1",
+            "type": "resistor",
+            "label": "R1",
+            "x": 270,
+            "y": 115,
+            "px": -3,
+            "pz": -2.7,
+            "value": 4.7
+          },
+          {
+            "id": "C1",
+            "type": "capacitor",
+            "label": "C1",
+            "x": 450,
+            "y": 115,
+            "px": 0,
+            "pz": -2.7,
+            "value": 25.33
+          },
+          {
+            "id": "L1",
+            "type": "coil",
+            "label": "L1",
+            "x": 630,
+            "y": 115,
+            "px": 5,
+            "pz": -1,
+            "value": 100,
+            "esr": 1,
+            "radius": 5
+          },
+          {
+            "id": "BAT1",
+            "type": "battery",
+            "label": "BAT1",
+            "x": 100,
+            "y": 340,
+            "px": -6,
+            "pz": 2.7,
+            "value": 9
+          },
+          {
+            "id": "SW1",
+            "type": "switch",
+            "label": "SW1",
+            "x": 270,
+            "y": 340,
+            "px": -3,
+            "pz": 2.7,
+            "value": 1
+          },
+          {
+            "id": "DET1",
+            "type": "detector",
+            "label": "DET1",
+            "x": 450,
+            "y": 340,
+            "px": 0,
+            "pz": 1,
+            "value": 0.72
+          },
+          {
+            "id": "R2",
+            "type": "resistor",
+            "label": "R2",
+            "x": 625,
+            "y": 310,
+            "px": 2.5,
+            "pz": 2.7,
+            "value": 470
+          },
+          {
+            "id": "LED1",
+            "type": "led",
+            "label": "LED1",
+            "x": 790,
+            "y": 310,
+            "px": 5,
+            "pz": 2.7,
+            "value": 1.9
+          },
+          {
+            "id": "BZ1",
+            "type": "buzzer",
+            "label": "BZ1",
+            "x": 625,
+            "y": 440,
+            "px": 7,
+            "pz": 2.7,
+            "value": 1000
+          }
+        ],
+        "wires": [
+          {
+            "a": "VAC1",
+            "pa": 0,
+            "b": "R1",
+            "pb": 0,
+            "route": [
+              [
+                41,
+                157
+              ],
+              [
+                211,
+                157
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 1,
+            "b": "C1",
+            "pb": 0
+          },
+          {
+            "a": "C1",
+            "pa": 1,
+            "b": "L1",
+            "pb": 0
+          },
+          {
+            "a": "L1",
+            "pa": 1,
+            "b": "VAC1",
+            "pb": 1,
+            "route": [
+              [
+                689,
+                50
+              ],
+              [
+                159,
+                50
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 0,
+            "b": "DET1",
+            "pb": 0,
+            "route": [
+              [
+                211,
+                210
+              ],
+              [
+                355,
+                210
+              ],
+              [
+                355,
+                315
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 1,
+            "route": [
+              [
+                329,
+                195
+              ],
+              [
+                350,
+                195
+              ],
+              [
+                350,
+                365
+              ]
+            ]
+          },
+          {
+            "a": "BAT1",
+            "pa": 0,
+            "b": "SW1",
+            "pb": 0,
+            "route": [
+              [
+                41,
+                391
+              ],
+              [
+                211,
+                391
+              ]
+            ]
+          },
+          {
+            "a": "SW1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 2,
+            "route": [
+              [
+                340,
+                340
+              ],
+              [
+                340,
+                263
+              ],
+              [
+                450,
+                263
+              ]
+            ]
+          },
+          {
+            "a": "BAT1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 3,
+            "route": [
+              [
+                159,
+                500
+              ],
+              [
+                450,
+                500
+              ]
+            ]
+          },
+          {
+            "a": "VAC1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": []
+          },
+          {
+            "a": "DET1",
+            "pa": 4,
+            "b": "R2",
+            "pb": 0,
+            "route": [
+              [
+                540,
+                340
+              ],
+              [
+                540,
+                310
+              ]
+            ]
+          },
+          {
+            "a": "R2",
+            "pa": 1,
+            "b": "LED1",
+            "pb": 0
+          },
+          {
+            "a": "LED1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": [
+              [
+                870,
+                310
+              ],
+              [
+                870,
+                515
+              ],
+              [
+                159,
+                515
+              ]
+            ]
+          },
+          {
+            "a": "DET1",
+            "pa": 4,
+            "b": "BZ1",
+            "pb": 0,
+            "route": [
+              [
+                550,
+                340
+              ],
+              [
+                550,
+                440
+              ]
+            ]
+          },
+          {
+            "a": "BZ1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": [
+              [
+                684,
+                500
+              ],
+              [
+                159,
+                500
+              ]
+            ]
+          }
+        ],
+        "frequency": 100000,
+        "target": {
+          "material": "copper",
+          "diameter": 8,
+          "distance": 15,
+          "offset": 0,
+          "tilt": 0
+        },
+        "version": 1
+      },
+      "soil": {
+        "profile": "forest",
+        "depth_cm": 0.5,
+        "height_cm": 0.2
+      },
+      "material": "copper",
+      "diameter_cm": 8,
+      "thickness_mm": 1
+    },
+    "result": {
+      "soil": {
+        "profile": "forest",
+        "height_cm": 0.2,
+        "depth_cm": 0.5,
+        "offset_cm": 0.0,
+        "tank_depth_cm": 30.0,
+        "sigma": 0.015,
+        "chi": 0.0008,
+        "loss": 0.0001,
+        "eps": 16.0
+      },
+      "physics": {
+        "delta_R_ohm": 0.0018593865878489553,
+        "delta_L_uH": 0.022219315331453836,
+        "target_factor": 1.0003998896578488,
+        "target_phase_deg": -0.003370505427034727,
+        "skin_depth_m": 12.989751825262513,
+        "ground_Z_ohm": [
+          0.0018593865878489553,
+          0.013960807562618084
+        ]
+      },
+      "baseline": {
+        "leds": {
+          "LED1": {
+            "on": false,
+            "current_mA": 0,
+            "voltage": 0.0
+          }
+        },
+        "buzzers": {
+          "BZ1": {
+            "on": false,
+            "voltage": 0.0,
+            "current_mA": 0.0
+          }
+        },
+        "signal_V": 0.8242902376733791,
+        "frequency_Hz": null,
+        "coil": {
+          "L_uH": 100.02221931533145,
+          "R_ohm": 1.001859386587849,
+          "k": 0,
+          "loss_ohm": 0.0,
+          "delta_L_uH": 0.0
+        },
+        "detector": {
+          "signal": 0.8242902376733791,
+          "baseline": 0.8242902376733791,
+          "threshold": 0.72,
+          "supply": 8.99995500018,
+          "trigger": false,
+          "valid": true
+        },
+        "warnings": []
+      },
+      "target": {
+        "leds": {
+          "LED1": {
+            "on": true,
+            "current_mA": 5.649238568399302,
+            "voltage": 1.9847385785259894
+          }
+        },
+        "buzzers": {
+          "BZ1": {
+            "on": true,
+            "voltage": 4.639880798956383,
+            "current_mA": 4.639880798956383
+          }
+        },
+        "signal_V": 0.3330051785800989,
+        "frequency_Hz": null,
+        "coil": {
+          "L_uH": 79.60299456190124,
+          "R_ohm": 1.2108418433772021,
+          "k": 0.45193630662750295,
+          "loss_ohm": 0.20898245678935332,
+          "delta_L_uH": -20.419224753430225
+        },
+        "detector": {
+          "signal": 0.3330051785800989,
+          "baseline": 0.8242902376733791,
+          "threshold": 0.72,
+          "supply": 8.99995500018,
+          "trigger": true,
+          "valid": true
+        },
+        "warnings": []
+      },
+      "baseline_alarm": false,
+      "target_alarm": true,
+      "mode": "ac",
+      "note": "مقادیر پیش‌فرض نمونه آموزشی‌اند، نه اندازه‌گیری محل واقعی. مدل لایه تخت با پهنای نامحدود و هوای زیر آن است؛ دیواره شیشه، لبه مخزن، ناهمگنی، رفتار غیرخطی کانی، اثر خاک بر سیم‌پیچ فریت و نویز محیط به‌صورت کامل حل نمی‌شوند. پاسخ هدف مدل حلقه معادل است؛ برای گذرا امپدانس خاک در فرکانس مرجع به R/L معادل تبدیل می‌شود، نه پاسخ پهن‌باند PI.",
+      "distance_cm": 0.7,
+      "sources": [
+        "https://www.mdpi.com/2072-4292/15/7/1772",
+        "https://www.epa.gov/environmental-geophysics/electrical-methods",
+        "https://www.usgs.gov/publications/electrical-and-magnetic-properties-rock-and-soil"
+      ]
+    }
+  },
+  {
+    "input": {
+      "project": {
+        "name": "فلزیاب آزمایشی LC",
+        "parts": [
+          {
+            "id": "VAC1",
+            "type": "ac",
+            "label": "VAC1",
+            "x": 100,
+            "y": 115,
+            "px": -6,
+            "pz": -2.7,
+            "value": 1
+          },
+          {
+            "id": "R1",
+            "type": "resistor",
+            "label": "R1",
+            "x": 270,
+            "y": 115,
+            "px": -3,
+            "pz": -2.7,
+            "value": 4.7
+          },
+          {
+            "id": "C1",
+            "type": "capacitor",
+            "label": "C1",
+            "x": 450,
+            "y": 115,
+            "px": 0,
+            "pz": -2.7,
+            "value": 25.33
+          },
+          {
+            "id": "L1",
+            "type": "coil",
+            "label": "L1",
+            "x": 630,
+            "y": 115,
+            "px": 5,
+            "pz": -1,
+            "value": 100,
+            "esr": 1,
+            "radius": 5
+          },
+          {
+            "id": "BAT1",
+            "type": "battery",
+            "label": "BAT1",
+            "x": 100,
+            "y": 340,
+            "px": -6,
+            "pz": 2.7,
+            "value": 9
+          },
+          {
+            "id": "SW1",
+            "type": "switch",
+            "label": "SW1",
+            "x": 270,
+            "y": 340,
+            "px": -3,
+            "pz": 2.7,
+            "value": 1
+          },
+          {
+            "id": "DET1",
+            "type": "detector",
+            "label": "DET1",
+            "x": 450,
+            "y": 340,
+            "px": 0,
+            "pz": 1,
+            "value": 0.72
+          },
+          {
+            "id": "R2",
+            "type": "resistor",
+            "label": "R2",
+            "x": 625,
+            "y": 310,
+            "px": 2.5,
+            "pz": 2.7,
+            "value": 470
+          },
+          {
+            "id": "LED1",
+            "type": "led",
+            "label": "LED1",
+            "x": 790,
+            "y": 310,
+            "px": 5,
+            "pz": 2.7,
+            "value": 1.9
+          },
+          {
+            "id": "BZ1",
+            "type": "buzzer",
+            "label": "BZ1",
+            "x": 625,
+            "y": 440,
+            "px": 7,
+            "pz": 2.7,
+            "value": 1000
+          }
+        ],
+        "wires": [
+          {
+            "a": "VAC1",
+            "pa": 0,
+            "b": "R1",
+            "pb": 0,
+            "route": [
+              [
+                41,
+                157
+              ],
+              [
+                211,
+                157
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 1,
+            "b": "C1",
+            "pb": 0
+          },
+          {
+            "a": "C1",
+            "pa": 1,
+            "b": "L1",
+            "pb": 0
+          },
+          {
+            "a": "L1",
+            "pa": 1,
+            "b": "VAC1",
+            "pb": 1,
+            "route": [
+              [
+                689,
+                50
+              ],
+              [
+                159,
+                50
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 0,
+            "b": "DET1",
+            "pb": 0,
+            "route": [
+              [
+                211,
+                210
+              ],
+              [
+                355,
+                210
+              ],
+              [
+                355,
+                315
+              ]
+            ]
+          },
+          {
+            "a": "R1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 1,
+            "route": [
+              [
+                329,
+                195
+              ],
+              [
+                350,
+                195
+              ],
+              [
+                350,
+                365
+              ]
+            ]
+          },
+          {
+            "a": "BAT1",
+            "pa": 0,
+            "b": "SW1",
+            "pb": 0,
+            "route": [
+              [
+                41,
+                391
+              ],
+              [
+                211,
+                391
+              ]
+            ]
+          },
+          {
+            "a": "SW1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 2,
+            "route": [
+              [
+                340,
+                340
+              ],
+              [
+                340,
+                263
+              ],
+              [
+                450,
+                263
+              ]
+            ]
+          },
+          {
+            "a": "BAT1",
+            "pa": 1,
+            "b": "DET1",
+            "pb": 3,
+            "route": [
+              [
+                159,
+                500
+              ],
+              [
+                450,
+                500
+              ]
+            ]
+          },
+          {
+            "a": "VAC1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": []
+          },
+          {
+            "a": "DET1",
+            "pa": 4,
+            "b": "R2",
+            "pb": 0,
+            "route": [
+              [
+                540,
+                340
+              ],
+              [
+                540,
+                310
+              ]
+            ]
+          },
+          {
+            "a": "R2",
+            "pa": 1,
+            "b": "LED1",
+            "pb": 0
+          },
+          {
+            "a": "LED1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": [
+              [
+                870,
+                310
+              ],
+              [
+                870,
+                515
+              ],
+              [
+                159,
+                515
+              ]
+            ]
+          },
+          {
+            "a": "DET1",
+            "pa": 4,
+            "b": "BZ1",
+            "pb": 0,
+            "route": [
+              [
+                550,
+                340
+              ],
+              [
+                550,
+                440
+              ]
+            ]
+          },
+          {
+            "a": "BZ1",
+            "pa": 1,
+            "b": "BAT1",
+            "pb": 1,
+            "route": [
+              [
+                684,
+                500
+              ],
+              [
+                159,
+                500
+              ]
+            ]
+          }
+        ],
+        "frequency": 100000,
+        "target": {
+          "material": "copper",
+          "diameter": 8,
+          "distance": 15,
+          "offset": 0,
+          "tilt": 0
+        },
+        "version": 1
+      },
+      "soil": {
+        "profile": "salt",
+        "depth_cm": 0.5,
+        "height_cm": 0.2
+      },
+      "material": "copper",
+      "diameter_cm": 8,
+      "thickness_mm": 1
+    },
+    "result": {
+      "soil": {
+        "profile": "salt",
+        "height_cm": 0.2,
+        "depth_cm": 0.5,
+        "offset_cm": 0.0,
+        "tank_depth_cm": 30.0,
+        "sigma": 0.8,
+        "chi": 0.0002,
+        "loss": 3e-05,
+        "eps": 30.0
+      },
+      "physics": {
+        "delta_R_ohm": 0.006655362191359569,
+        "delta_L_uH": 0.005501707865782912,
+        "target_factor": 1.000099811833134,
+        "target_phase_deg": -0.028005521773669523,
+        "skin_depth_m": 1.779228444593736,
+        "ground_Z_ohm": [
+          0.006655362191359569,
+          0.003456825002668155
+        ]
+      },
+      "baseline": {
+        "leds": {
+          "LED1": {
+            "on": false,
+            "current_mA": 0,
+            "voltage": 0.0
+          }
+        },
+        "buzzers": {
+          "BZ1": {
+            "on": false,
+            "voltage": 0.0,
+            "current_mA": 0.0
+          }
+        },
+        "signal_V": 0.8235996116305594,
+        "frequency_Hz": null,
+        "coil": {
+          "L_uH": 100.00550170786578,
+          "R_ohm": 1.0066553621913596,
+          "k": 0,
+          "loss_ohm": 0.0,
+          "delta_L_uH": 0.0
+        },
+        "detector": {
+          "signal": 0.8235996116305594,
+          "baseline": 0.8235996116305594,
+          "threshold": 0.72,
+          "supply": 8.99995500018,
+          "trigger": false,
+          "valid": true
+        },
+        "warnings": []
+      },
+      "target": {
+        "leds": {
+          "LED1": {
+            "on": true,
+            "current_mA": 5.649238568399302,
+            "voltage": 1.9847385785259894
+          }
+        },
+        "buzzers": {
+          "BZ1": {
+            "on": true,
+            "voltage": 4.639880798956383,
+            "current_mA": 4.639880798956383
+          }
+        },
+        "signal_V": 0.3328988836629726,
+        "frequency_Hz": null,
+        "coil": {
+          "L_uH": 79.59852493174,
+          "R_ohm": 1.2155124659166916,
+          "k": 0.4518007447734839,
+          "loss_ohm": 0.20885710372533198,
+          "delta_L_uH": -20.40697677612578
+        },
+        "detector": {
+          "signal": 0.3328988836629726,
+          "baseline": 0.8235996116305594,
+          "threshold": 0.72,
+          "supply": 8.99995500018,
+          "trigger": true,
+          "valid": true
+        },
+        "warnings": []
+      },
+      "baseline_alarm": false,
+      "target_alarm": true,
+      "mode": "ac",
+      "note": "مقادیر پیش‌فرض نمونه آموزشی‌اند، نه اندازه‌گیری محل واقعی. مدل لایه تخت با پهنای نامحدود و هوای زیر آن است؛ دیواره شیشه، لبه مخزن، ناهمگنی، رفتار غیرخطی کانی، اثر خاک بر سیم‌پیچ فریت و نویز محیط به‌صورت کامل حل نمی‌شوند. پاسخ هدف مدل حلقه معادل است؛ برای گذرا امپدانس خاک در فرکانس مرجع به R/L معادل تبدیل می‌شود، نه پاسخ پهن‌باند PI.",
+      "distance_cm": 0.7,
+      "sources": [
+        "https://www.mdpi.com/2072-4292/15/7/1772",
+        "https://www.epa.gov/environmental-geophysics/electrical-methods",
+        "https://www.usgs.gov/publications/electrical-and-magnetic-properties-rock-and-soil"
+      ]
+    }
+  }
+]

@@ -1,0 +1,6 @@
+v1.7 release tests
+Full unittest discovery: 187 tests, OK (57.949 s).
+Final focused rerun: 18 tests, OK.
+Chromium UI smoke: PASS; test-only bridge to real HTTP localhost API; actual calculations and audio command, not physical speaker.
+Python compileall and all JS syntax checks: PASS.
+Native Windows and native KiCad DRC not tested.

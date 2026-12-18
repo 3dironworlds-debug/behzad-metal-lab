@@ -1,0 +1,153 @@
+:root{color-scheme:dark;--bg:#0a101b;--panel:#101c2b;--line:#263a4d;--muted:#9bb1c7;--accent:#4cdbc7;--text:#e5edf4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Segoe UI,sans-serif;font-size:13px}button,input,select{font:inherit}button{background:#17283b;color:var(--text);border:1px solid #355067;border-radius:7px;padding:8px 11px;cursor:pointer}button:hover{border-color:var(--accent)}button.active,.primary{background:#174c50;border-color:#38bdb1;color:#c8fff7}button:disabled{opacity:.45}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 20px;background:#101b2b;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:42px;color:var(--accent);line-height:1}.brand strong{font-size:19px;display:block}.brand small{font-size:10px;color:var(--accent);direction:ltr;display:inline-block;margin:0 10px}.brand div>span{font-size:11px;color:var(--muted);display:block;margin-top:5px}.actions,.row{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#342b20;color:#f3d29a;padding:9px 20px;text-align:center;font-size:12px}main{display:grid;grid-template-columns:190px minmax(460px,1fr) 250px;gap:12px;padding:12px;align-items:start}.library,.inspector,.work{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}.library,.inspector{padding:13px}h2{font-size:15px;margin:2px 0 12px}h3{font-size:13px;margin:16px 0 8px;padding-top:10px;border-top:1px solid var(--line)}p{line-height:1.8}.muted,small{color:var(--muted)}#library{display:grid;gap:6px}.part{display:flex;align-items:center;text-align:right;gap:8px;min-height:48px;width:100%;padding:5px}.part img{width:40px;height:40px;object-fit:contain}.part span{display:block}.part small{display:block;font-size:10px;margin-top:4px;direction:ltr;text-align:right}.reference{width:100%;margin-top:10px;background:white}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;padding:9px;border-bottom:1px solid var(--line)}.toolbar>div{display:flex;gap:4px;flex-wrap:wrap}input,select{background:#0b1522;color:var(--text);border:1px solid #354d62;border-radius:5px;padding:7px;max-width:100%}#name{width:210px}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}label{display:block;margin:10px 0;color:#c7d7e5;font-size:12px}label input:not([type=range]),label select{display:block;width:100%;margin-top:6px}output{float:left;direction:ltr;color:var(--accent)}.hint{padding:8px 11px;font-size:11px;color:#b6c8d7;background:#142438;line-height:1.7}#views{display:flex;flex-direction:column}.view{min-width:0;border-bottom:1px solid var(--line)}[hidden]{display:none!important}.viewhead{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;background:#142336;font-size:12px}.viewhead span{color:var(--muted);font-size:10px}#schematic{display:block;width:100%;height:auto;min-height:290px;background:#0a1623;touch-action:none;direction:ltr}#sceneWrap{position:relative;height:430px;overflow:hidden}#scene{width:100%;height:100%;display:block;touch-action:none}#labels{position:absolute;inset:0;pointer-events:none;direction:ltr}.tag{position:absolute;transform:translate(-50%,-100%);background:#081522cc;padding:3px 5px;border:1px solid #547589;border-radius:4px;white-space:nowrap;font-size:10px;color:#e1f5ff}.tag.target{color:#ffcf86;border-color:#db9e54}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}.metrics>div{background:#122133;padding:13px 10px;display:flex;flex-direction:column;gap:7px}.metrics span{font-size:11px;color:#aebfd0}.metrics strong{font:600 21px Segoe UI,sans-serif;direction:ltr;text-align:right;color:#77e6d7}.metrics small{font-size:10px}.plotbox{border-top:1px solid var(--line)}#plot{width:100%;height:120px;display:block}.coach{background:#172d3c;border:1px solid #315264;border-radius:8px;padding:10px;font-size:12px;line-height:1.9}.inspector .row button{flex:1}.inspector>button{width:100%;margin-top:8px}#messages{font-size:11px;line-height:1.8;color:#e9c68e}.msg{border-bottom:1px solid #2a3a4a;padding:6px 0}details{margin-top:13px;font-size:12px;line-height:1.8}summary{cursor:pointer;color:var(--accent)}.advanced{padding:12px;display:none}body.expert .advanced{display:block}#table{overflow:auto;direction:ltr}table{border-collapse:collapse;width:100%;font-size:11px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:center}footer{text-align:center;padding:12px;color:var(--muted);font-size:11px}.pin{cursor:crosshair}.sym{cursor:grab}.wireline{cursor:pointer}.pin:hover{stroke:#fff;stroke-width:3}.pintext{pointer-events:none;font-size:10px;fill:#aabed2}.symtext{pointer-events:none;font-size:13px;fill:#e5edf4}.wire-hit{stroke:transparent;stroke-width:13;fill:none;cursor:pointer}.red{color:#ff6a79!important}.green{color:#6ee4ad!important}@media(max-width:1060px){main{grid-template-columns:150px minmax(360px,1fr) 215px}.brand strong{font-size:15px}.actions button{padding:6px} .library,.inspector{padding:8px}}@media(max-width:800px){main{display:flex;flex-direction:column}.library,.inspector,.work{width:100%}#library{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap}.work{order:-1}}
+.teacherbar{display:flex;flex-wrap:wrap;gap:6px;padding:9px;background:#102033;border-bottom:1px solid #2b4156}.teacherbar select{max-width:220px}#teacherPanel{padding:12px 14px;background:#152d3d;border-bottom:1px solid #3b5c6c}.teachhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.teachhead strong{font-size:15px;color:#f3dc9e}.teachhead span{color:#9bb1c7;font-size:11px}#teacherBody{margin:7px 0 10px;font-size:13px;line-height:1.9}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 5px;font-size:11px}.flow-overlay{stroke-dasharray:4 12;animation:trace 1.1s linear infinite;pointer-events:none}@keyframes trace{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.flow-overlay{animation:none}}.maplabel{font:12px Tahoma, sans-serif;fill:#fff3ce}.issue{width:100%;text-align:right;margin:6px 0;padding:8px;background:#14283a;border-color:#4b657a;line-height:1.65}.issue strong,.issue span{display:block;font-size:11px}.issue span{font-weight:normal;color:#aebfd0;margin-top:4px}.issue.block{border-color:#ed6475;background:#392331}.issue.warning{border-color:#b88b43;background:#312b25}.issue.info{border-color:#39677b}.library #libSearch,.library #libCategory{width:100%;margin-bottom:6px}.check{display:flex;align-items:center;gap:6px}.check input{width:auto!important;margin:0!important}.part small.status{direction:rtl;color:#8ccdb7}.part[data-supported="false"] small.status{color:#e3b97d}.library #library{max-height:70vh;overflow:auto;padding:0 2px}.library,.inspector{position:sticky;top:6px;max-height:95vh;overflow:auto}.sym-error{stroke:#f28079!important;stroke-width:2!important}.sym-learn{stroke:#f6cf79!important;stroke-width:2!important}.pintext{font-size:9px}@media(max-width:800px){.library,.inspector{position:static;max-height:none}.library #library{max-height:330px}}
+.pin3tag{font-size:9px;transform:translate(-50%,0);background:#2c3442e8;border-color:#edc77d;color:#ffebbd}
+
+.timelab{margin:12px 0;padding:14px;border:1px solid #34546b;background:#102234;border-radius:10px}.timelab[hidden]{display:none}.timelab .timegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:9px 0}.timelab label{display:flex;flex-direction:column;gap:4px}.timelab canvas{display:block;width:100%;height:auto;background:#081523;border:1px solid #355069;border-radius:6px}.timelab .metrics{grid-template-columns:repeat(auto-fit,minmax(105px,1fr));margin:8px 0}.coupleRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px;border-bottom:1px solid #355069}.coupleRow button{padding:3px 8px}#compareResult{white-space:pre-line}#timeLab .row{flex-wrap:wrap}.timelab select,.timelab input{max-width:100%;min-width:0}.coupleMark{stroke:#f3be72;stroke-width:2;stroke-dasharray:6 5;fill:none;pointer-events:none}.time-note{color:#f3be72}
+
+.schemScroll{overflow:auto;direction:ltr;max-height:75vh}.zoomrow{padding:0 10px;background:#102234}.zoomrow label{display:flex;align-items:center;gap:12px;margin:0;padding:5px}.zoomrow input{max-width:180px}.timelab .metrics strong{font-size:15px}.timelab .viewhead{border-radius:5px}.metrics strong{overflow-wrap:anywhere}
+
+/* v0.7 cumulative engineering workbench */
+.advancedlab{margin:14px 0;padding:14px;border:1px solid #36566d;background:#0e1e2d;border-radius:11px}
+.advancedlab[hidden]{display:none}
+.advancedtabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.advancedtabs button.active{background:#15534e;border-color:#4cdbc7;color:#d4fff8}
+.advpane{padding:10px 0}
+.advpane[hidden]{display:none}
+.advgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.advgrid label,.calcbox label{display:flex;flex-direction:column;gap:5px;color:#b9cddd}
+.advgrid input,.calcbox input,.advgrid select{width:100%;min-width:0;background:#0a1724;color:#edf6fb;border:1px solid #3b586e;border-radius:6px;padding:7px}
+.advpane canvas{display:block;width:100%;height:auto;background:#081522;border:1px solid #34516a;border-radius:8px;margin:12px 0}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.calcbox{border:1px solid #355168;border-radius:9px;padding:12px;background:#132638;display:flex;flex-direction:column;gap:8px}
+.calcbox strong{color:#d7f4f0}
+.calcbox p{margin:4px 0;white-space:pre-line;color:#a8e7d6;min-height:25px}
+.coilcalc{margin-top:12px}
+.spicelog{max-height:300px;overflow:auto;white-space:pre-wrap;direction:ltr;text-align:left;background:#07131f;color:#c3d6e5;border:1px solid #30475b;padding:12px;border-radius:8px}
+.boardtools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px}
+.boardtools span{color:#a9c5d5}
+.boardScroll{overflow:auto;background:#08151f;border:1px solid #34536b;border-radius:8px}
+#boardCanvas{display:block;width:1240px;height:610px;touch-action:none;cursor:grab}
+#boardCanvas:active{cursor:grabbing}
+#breadboardPane .muted{padding:0 10px 8px}
+@media(max-width:800px){.advancedlab{padding:8px}.advancedtabs button{flex:1 1 40%}.advgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v0.8 cumulative physics / PCB workbench */
+.pcbgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:14px;align-items:start;margin-top:12px}
+.pcbgrid canvas,#pcb3dCanvas{display:block;width:100%;height:auto;min-height:320px;background:#081522;border:1px solid #29465a;border-radius:12px;margin-top:9px;touch-action:none}
+#pcb3dCanvas{min-height:430px;cursor:grab}
+#pcb3dCanvas:active{cursor:grabbing}
+#pcbCanvas{cursor:crosshair;touch-action:none}
+#pcbIssues{max-height:430px;overflow:auto;white-space:pre-wrap}
+#cpResult,#vmResult,#paResult{white-space:pre-line;line-height:1.9}
+@media(max-width:1000px){.pcbgrid{grid-template-columns:1fr}}
+
+.datasheet-card{display:grid;gap:6px;margin:10px 0;padding:10px;border:1px solid #31546a;border-radius:9px;background:#102536;color:#d9e8ef;font-size:12px}
+.datasheet-card p{margin:0;color:#b9ccd7;line-height:1.7}
+.datasheet-card a{color:#75d8c8;text-decoration:underline;width:max-content}
+.datasheet-card small{color:#9db5c4;line-height:1.6}
+
+/* v1.2 UI refinement: compact engineering workbench and readable schematic annotations */
+main{grid-template-columns:minmax(178px,205px) minmax(0,1fr) minmax(218px,238px);gap:10px;padding:10px;align-items:start}
+.library,.inspector{padding:10px}
+.library h2,.inspector h2{margin-bottom:8px}
+.library p.muted{margin:5px 0 8px;font-size:11px;line-height:1.55}
+.library #library{max-height:calc(100vh - 365px);gap:5px}
+.part{min-height:44px;padding:4px 6px;gap:6px}
+.part img{width:34px;height:34px}
+.part span{min-width:0;font-size:11px;line-height:1.4}
+.part small{font-size:9px!important;margin-top:2px!important}
+.toolbar{padding:7px 8px;gap:6px}
+.toolbar button,.teacherbar button{padding:6px 9px;font-size:11px}
+.toolbar input{font-size:11px}
+.toolbar.sub{justify-content:flex-start}
+.toolbar.sub #run{margin-inline-start:auto}
+.hint{padding:6px 9px;font-size:10px;line-height:1.55}
+.teacherbar{padding:6px 8px;gap:5px;align-items:center}
+.teacherbar select{max-width:min(260px,100%);font-size:11px;padding:6px}
+#teacherPanel{padding:7px 10px;background:#132638;border-bottom:1px solid #304a60}
+.teachhead{min-height:28px;gap:8px}
+.teachhead strong{font-size:12px}
+.teachhead span{font-size:10px}
+#teacherExpand{margin-inline-start:auto;padding:4px 8px;font-size:10px;white-space:nowrap}
+#teacherBody{margin:4px 0 6px;font-size:11px;line-height:1.6;color:#c1d1dc}
+#teacherPanel:not(.expanded) #teacherBody{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#teacherPanel:not(.expanded) .legend,#teacherPanel:not(.expanded)>small{display:none}
+#teacherPanel:not(.expanded) .row{gap:4px;margin-top:4px}
+#teacherPanel:not(.expanded) .row button{padding:4px 8px;font-size:10px}
+#teacherPanel.expanded #teacherBody{display:block;overflow:visible}
+#teacherPanel.expanded .legend{margin:7px 0 4px;gap:9px;font-size:10px}
+#teacherPanel.expanded>small{font-size:10px}
+.viewhead{padding:7px 10px;font-size:11px}
+.viewhead span{font-size:9px;line-height:1.5}
+.zoomrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 9px}
+.zoomrow label{font-size:10px;gap:8px;flex:1}
+.zoomrow input{max-width:180px}
+#zoomFit{padding:4px 9px;font-size:10px;white-space:nowrap}
+.schemScroll{overflow:auto;direction:ltr;max-height:calc(100vh - 330px);min-height:380px;overscroll-behavior:contain}
+#schematic{display:block;width:100%;height:auto;min-height:0;background:#091522;direction:ltr}
+#schematic .symtext{font-family:Tahoma,Segoe UI,sans-serif}
+#schematic .pintext{font-family:Tahoma,Segoe UI,sans-serif;font-size:7.5px;fill:#d7e5ef;paint-order:stroke;stroke:#0a1724;stroke-width:2px;stroke-linejoin:round}
+#schematic .pin{cursor:crosshair}
+#schematic .sym{cursor:grab}
+#schematic .sym:active{cursor:grabbing}
+#properties{font-size:11px;line-height:1.65}
+#properties p{font-size:10px;line-height:1.65;margin:6px 0}
+#properties>small{display:block;font-size:10px;line-height:1.55}
+.pinmap-details{margin:8px 0;padding:6px 8px;border:1px solid #2d4b61;border-radius:7px;background:#0d1d2c}
+.pinmap-details summary{font-size:11px;font-weight:600}
+.pinmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;margin-top:7px}
+.pinmap-row{display:flex;align-items:flex-start;gap:6px;min-width:0;padding:3px 0;border-bottom:1px solid #263d50;font-size:10px;line-height:1.45}
+.pinmap-row b{flex:0 0 19px;color:#75d8c8;direction:ltr;text-align:center;font-size:9px}
+.pinmap-row span{min-width:0;overflow-wrap:anywhere}
+.inspector h3{margin:12px 0 6px;padding-top:8px;font-size:12px}
+.coach{padding:8px;font-size:11px;line-height:1.65}
+.inspector label{font-size:11px;margin:7px 0}
+.metrics>div{padding:9px 7px;gap:5px}
+.metrics span{font-size:10px}
+.metrics strong{font-size:17px}
+@media(max-width:1180px){main{grid-template-columns:170px minmax(0,1fr) 205px;gap:8px;padding:8px}.library,.inspector{padding:8px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.library,.inspector{position:static;max-height:none}.library #library{max-height:260px}.work{order:-1}.schemScroll{max-height:65vh;min-height:320px}.toolbar.sub #run{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){#teacherPanel,#schematic{scroll-behavior:auto}}
+
+/* v1.3 engineering validation: current/thermal trace reports and native KiCad DRC */
+.pcbEngineering{margin:14px 0;padding:12px;border:1px solid #3b6275;border-radius:10px;background:#102536}
+.pcbEngineering h4{margin:0 0 6px;color:#d9f3ee;font-size:14px}
+.pcbEngineering .muted{margin:5px 0;color:#9eb8c9;font-size:11px;line-height:1.7}
+#pcbCurrentInputs{margin:10px 0;padding:9px;background:#0b1c2a;border:1px solid #29485e;border-radius:8px}
+.net-current-list{display:grid;gap:6px}
+.net-current-row{display:grid;grid-template-columns:minmax(70px,.7fr) minmax(110px,1fr) minmax(110px,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #203b50;font-size:11px}
+.net-current-row:last-child{border-bottom:0}
+.net-current-row strong{direction:ltr;text-align:left;color:#7ce0d0}
+.net-current-row label{display:flex;flex-direction:column;gap:3px;margin:0;color:#a9c1d0;font-size:10px}
+.net-current-row input{width:100%;min-width:0;background:#071522;color:#edf6fb;border:1px solid #3b586e;border-radius:5px;padding:5px;font-size:11px;direction:ltr;text-align:left}
+#pcbEngineeringResult{margin-top:9px;white-space:normal;line-height:1.7}
+.pcb-eng-table{width:100%;border-collapse:collapse;font-size:10px;margin:8px 0;direction:rtl}
+.pcb-eng-table th,.pcb-eng-table td{padding:6px 5px;border-bottom:1px solid #29475d;text-align:center;white-space:nowrap}
+.pcb-eng-table th{color:#8edaca;background:#102b3c;position:sticky;top:0}
+.pcb-eng-table td{color:#d2e1e9}
+.pcb-eng-scroll{max-width:100%;overflow:auto}
+.pcb-eng-issues{margin-top:8px;padding:8px;border-radius:7px;background:#0b1b28;font-size:11px;white-space:pre-line}
+.pcb-eng-issues .block{color:#ff9c9c}.pcb-eng-issues .warning{color:#f1d08b}
+.thermalcalc{margin-top:12px}
+#thermalOut{white-space:pre-line;line-height:1.8}
+#kicadNativeStatus{white-space:pre-line}
+@media(max-width:700px){.net-current-row{grid-template-columns:1fr 1fr}.net-current-row strong{grid-column:1/-1;text-align:right}.pcb-eng-table{font-size:9px}}
+
+.cad-tools{background:#102334;border:1px solid #2c4b60;border-radius:10px;padding:12px;margin:12px 0}.cad-tools .row{flex-wrap:wrap;align-items:end;gap:8px}.cad-tools label{flex:1;min-width:105px}.cad-tools input,.cad-tools select{max-width:100%;min-width:0}.cad-tools .cad-offsets input{width:90px}.cad-tools canvas{display:block;width:100%;max-width:650px;height:auto;margin:8px auto;background:#081522;border-radius:8px}.cad-tools #cadInfo{white-space:pre-wrap;line-height:1.75}
+
+.cad-tools summary{cursor:pointer;font-weight:700;color:#c7e9e2;padding:6px 0}.cad-tools:not([open]){padding:9px 12px}
+/* v1.5: separate modal workbenches preserve the compact schematic. */
+.workbench-dialog{width:min(1450px,96vw);max-height:94vh;padding:0;border:1px solid #3d697b;background:#0e1d2b;color:var(--text);border-radius:12px;overflow:auto;box-shadow:0 20px 90px #000a}.workbench-dialog::backdrop{background:#030a12c9}.wb-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#142c3e;border-bottom:1px solid #36576b;position:sticky;top:0;z-index:3}.wb-header strong{font-size:17px;display:block}.wb-header small{display:block;color:#9bb9c8;margin-top:4px}.wb-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:15px;padding:15px;direction:ltr}.wb-grid>*{direction:rtl;min-width:0}.wb-scene{background:#102435;border:1px solid #2c475b;border-radius:8px;padding:10px}.wb-scene canvas{display:block;width:100%;height:auto;background:#081522;touch-action:none;border-radius:7px;margin:7px 0;cursor:grab}.wb-settings{padding:4px 10px}.wb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.wb-controls label{margin:4px 0}.wb-full{width:100%;margin:8px 0}.wb-results{padding:0 18px 18px}.wb-report{white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:right;background:#081522;padding:14px;border:1px solid #304b60;border-radius:8px;line-height:1.9;font:12px Tahoma,sans-serif}.wb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}.wb-metrics>div{background:#142b3c;padding:10px;border-radius:7px}.wb-metrics small,.wb-metrics b{display:block}.wb-metrics b{color:#7de3ce;direction:ltr;margin-top:5px}.feedbackbar{display:flex;gap:8px;padding:6px;flex-wrap:wrap}.output-lamp{display:inline-flex;gap:7px;align-items:center;padding:5px 9px;border-radius:6px;border:1px solid #385269;color:#adc5d3;font-size:12px}.output-lamp::before{content:'';width:10px;height:10px;border-radius:100%;background:#536779}.output-lamp.lit{color:#fff1f1;border-color:#f57582;background:#522733}.output-lamp.lit::before{background:#ff596b;box-shadow:0 0 10px #ff596b}.workbench-dialog a{color:#79d9d0}.workbench-dialog .row{flex-wrap:wrap}.workbench-dialog textarea{width:100%;min-height:100px;background:#0a1724;color:#e5edf4;border:1px solid #3b586e;border-radius:5px;padding:8px;direction:ltr}.workbench-dialog [type=number]{direction:ltr}#soundStatus{color:#9ec9c5;font-size:10px}#soilState{min-height:50px}@media(max-width:850px){.wb-grid{grid-template-columns:1fr}.wb-header{position:static}}
+.sci-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}.sci-layer{border:1px solid #345266;border-radius:8px;padding:8px;margin:6px 0;background:#112536}.sci-layer summary{cursor:pointer;color:#a7ded9}.sci-layer button{margin:5px 0}.science-dialog [hidden]{display:none!important}.science-dialog .wb-scene{align-self:start}.science-dialog .wb-report{max-height:300px;overflow:auto}.science-dialog .wb-settings{max-height:none}.science-dialog .wb-grid{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}@media(max-width:850px){.science-dialog .wb-grid{grid-template-columns:1fr}}
+/* v1.7: independent modal to avoid adding clutter to the schematic. */
+.em-dialog [hidden]{display:none!important}.em-dialog #emReport{max-height:300px;overflow:auto;direction:rtl}.em-dialog .wb-scene{position:sticky;top:82px;align-self:start}.em-dialog .wb-settings input,.em-dialog .wb-settings select{min-width:0;width:100%}.em-dialog #emCanvas{cursor:grab}.em-dialog #emMetrics{margin-top:8px}.em-dialog #emValidation textarea{min-height:110px}.em-dialog #emSoft.lit{background:#615125;border-color:#e4b75f;color:#fff4d7}.em-dialog #emSoft.lit::before{background:#e8c86f;box-shadow:none}@media(max-width:850px){.em-dialog .wb-scene{position:static}}
+
+.device-display{margin-top:10px;background:#182b1d;border:1px solid #507556;border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 1px #213d26}.device-display-title{color:#b8d9b5;font-size:11px;margin-bottom:6px}.device-line{font:700 16px/1.7 Consolas,Monaco,monospace;background:#c8dd9e;color:#243313;border-radius:6px;padding:4px 8px;margin:4px 0;min-height:34px;display:flex;align-items:center}.device-line:last-child{font-size:15px}
+
+.disc-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:15px;padding:15px;direction:ltr}.disc-layout>*{direction:rtl;min-width:0}.disc-view{background:#102435;padding:12px;border-radius:8px}.disc-view canvas{display:block;width:100%;height:auto;background:#081522;border-radius:6px;touch-action:none}.disc-maps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.disc-screen{background:#203b34;border:1px solid #6c9b88;border-radius:9px;padding:12px;margin:9px 0;color:#d4f7bd}.disc-screen b{display:block;font-size:21px;margin:5px 0}.disc-screen span{direction:ltr;display:block;font:12px monospace}.disc-view .row{align-items:center}.disc-view .row label{margin:0}.disc-view .row label select{display:inline;width:auto}.disc-candidate{padding:7px;border-bottom:1px solid #29445a}.disc-dialog .wb-settings{align-self:start}.disc-dialog .wb-report{max-height:250px;overflow:auto}@media(max-width:850px){.disc-layout{grid-template-columns:1fr}}
+
+.disc-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.disc-comparison>div{background:#152c3b;border:1px solid #2e4a5e;padding:9px;border-radius:6px;display:grid;gap:6px}.disc-comparison b{color:#8cd4ce}.disc-comparison span{font-size:12px}
+
+.lang-switch{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #4cdbc7;color:#a5f3e6;border-radius:7px;text-decoration:none;font-weight:600}.locale-notice{font-size:12px;color:#bce4ed;background:#152d3d;padding:7px 14px;border-bottom:1px solid #34546b}html[lang="en"] body{font-family:Segoe UI,Arial,sans-serif}html[lang="en"] .workbench-dialog{direction:ltr}
+html[lang="en"] .part,html[lang="en"] .part small,html[lang="en"] .metrics strong,html[lang="en"] .issue,html[lang="en"] .net-current-row strong,html[lang="en"] .wb-report{text-align:left}
+html[lang="en"] .part small.status,html[lang="en"] .pcb-eng-table,html[lang="en"] .wb-grid>*,html[lang="en"] .wb-report,html[lang="en"] .em-dialog #emReport,html[lang="en"] .disc-layout>*{direction:ltr}

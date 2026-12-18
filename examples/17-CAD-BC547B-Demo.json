@@ -1,0 +1,110 @@
+{
+  "name": "آموزش ترانزیستور NPN و LED",
+  "parts": [
+    {
+      "id": "BAT1",
+      "type": "battery",
+      "label": "BAT1",
+      "x": 100,
+      "y": 265,
+      "px": -5.2,
+      "pz": 2.4,
+      "value": 9
+    },
+    {
+      "id": "RB1",
+      "type": "resistor",
+      "label": "RB1",
+      "x": 310,
+      "y": 145,
+      "px": -2.2,
+      "pz": -2.5,
+      "value": 220000
+    },
+    {
+      "id": "RC1",
+      "type": "resistor",
+      "label": "RC1",
+      "x": 510,
+      "y": 145,
+      "px": 0.8,
+      "pz": -2.5,
+      "value": 1000
+    },
+    {
+      "id": "LED1",
+      "type": "led",
+      "label": "LED1",
+      "x": 720,
+      "y": 145,
+      "px": 4.0,
+      "pz": -2.5,
+      "value": 1.9
+    },
+    {
+      "id": "Q1",
+      "type": "bjt",
+      "label": "Q1",
+      "x": 510,
+      "y": 365,
+      "px": 0.8,
+      "pz": 2.4,
+      "value": 200,
+      "cad_model": {
+        "id": "8531feb662e64d2e3740450320cd04512f60cb273110331a593a743cd190f459",
+        "package_id": "BC547B_ONSEMI_TO92",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rz": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "a": "BAT1",
+      "pa": 0,
+      "b": "RB1",
+      "pb": 0
+    },
+    {
+      "a": "RB1",
+      "pa": 1,
+      "b": "Q1",
+      "pb": 0
+    },
+    {
+      "a": "BAT1",
+      "pa": 0,
+      "b": "RC1",
+      "pb": 0
+    },
+    {
+      "a": "RC1",
+      "pa": 1,
+      "b": "LED1",
+      "pb": 0
+    },
+    {
+      "a": "LED1",
+      "pa": 1,
+      "b": "Q1",
+      "pb": 1
+    },
+    {
+      "a": "Q1",
+      "pa": 2,
+      "b": "BAT1",
+      "pb": 1
+    }
+  ],
+  "frequency": 100000,
+  "target": {
+    "material": "copper",
+    "diameter": 8,
+    "distance": 15,
+    "offset": 0,
+    "tilt": 0
+  },
+  "version": 2
+}

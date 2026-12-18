@@ -1,0 +1,74 @@
+{
+  "name": "آزمایش پالس و پاسخ کویل RL",
+  "parts": [
+    {
+      "id": "VP1",
+      "label": "VP1",
+      "type": "pulse",
+      "x": 130,
+      "y": 250,
+      "px": -5.818181818181818,
+      "pz": -0.4,
+      "value": 5,
+      "period_us": 100,
+      "duty": 30
+    },
+    {
+      "id": "R1",
+      "label": "R1",
+      "type": "resistor",
+      "x": 400,
+      "y": 140,
+      "px": -0.9090909090909091,
+      "pz": -2.6,
+      "value": 47
+    },
+    {
+      "id": "L1",
+      "label": "L1",
+      "type": "coil",
+      "x": 680,
+      "y": 250,
+      "px": 4.181818181818182,
+      "pz": -0.4,
+      "value": 470,
+      "esr": 2,
+      "radius": 5
+    }
+  ],
+  "wires": [
+    {
+      "a": "VP1",
+      "pa": 0,
+      "b": "R1",
+      "pb": 0
+    },
+    {
+      "a": "R1",
+      "pa": 1,
+      "b": "L1",
+      "pb": 0
+    },
+    {
+      "a": "L1",
+      "pa": 1,
+      "b": "VP1",
+      "pb": 1
+    }
+  ],
+  "frequency": 10000,
+  "target": {
+    "material": "plastic",
+    "diameter": 3,
+    "distance": 15,
+    "offset": 0,
+    "tilt": 0
+  },
+  "analysis": "transient",
+  "transient": {
+    "duration_ms": 0.5,
+    "step_us": 0.5,
+    "ramp_us": 0
+  },
+  "version": 3
+}

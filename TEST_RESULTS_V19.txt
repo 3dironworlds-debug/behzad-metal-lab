@@ -1,0 +1,6 @@
+v1.9 validation
+11 new Python tests PASS (test_v19.py).
+2 revised compatibility tests PASS (test_v18.py).
+Browser smoke test PASS via Chromium with fetch bridge to actual local Python API; direct Chromium navigation to localhost blocked in sandbox.
+Full historical suite timed out after approximately 97 progress dots; overall status not verified.
+Native Windows execution, physical calibration, LCD hardware and real audio not verified.

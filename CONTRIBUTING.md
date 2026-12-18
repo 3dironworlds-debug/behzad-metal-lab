@@ -1,0 +1,3 @@
+# Contributing
+
+Use a branch and include a reproducible test case for changes. Keep SI units, stable component identifiers, project JSON schema and solver results unchanged for localization-only changes. Add English entries to `app/locale-en.json` and regenerate `app/locale-en.js` with `python tools/build_locale.py`. Do not translate user-entered data, net names, exported netlists or identifiers. Clearly distinguish simulated results from hardware measurements. Run the Python suite and browser checks before opening a pull request. Contributions should only include assets you are authorized to redistribute.

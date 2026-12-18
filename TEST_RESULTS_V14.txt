@@ -1,0 +1,5 @@
+v1.4 focused tests: 9 passed (test_v14.py, including genuine STEP import using installed CadQuery 2.8.0, checksum, invalid input, topology mismatch, portable ZIP and rotation).
+v1.4 browser UI smoke: PASS (real Python function bridge; compact schematic, topology, example CAD assignment, rotation and linked ZIP download).
+v1.4 localhost HTTP API: PASS (actual Python HTTP server, CAD mesh, topology and linked ZIP).
+Python compile and JavaScript syntax checks: PASS.
+Native KiCad CLI unavailable; actual KiCad open, ERC and DRC not performed. Windows execution not verified. Historical full suite not rerun. Manufacturer-specific STEP files not bundled.

@@ -1,0 +1,20 @@
+{
+  "material": "copper",
+  "frequencies_Hz": [
+    5000,
+    10000,
+    20000,
+    40000,
+    80000
+  ],
+  "coil_L_uH": 250,
+  "coil_R_ohm": 2.2,
+  "coil_radius_cm": 7.5,
+  "coil_turns": 30,
+  "diameter_cm": 3,
+  "thickness_mm": 0.5,
+  "distance_cm": 2,
+  "offset_cm": 0,
+  "tilt_deg": 0,
+  "note_fa": "تنظیمات آزمایش تفکیک چندفرکانسی؛ این نتایج شناسایی قطعی فلز نیست."
+}
